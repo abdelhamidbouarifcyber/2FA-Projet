@@ -65,6 +65,34 @@
 		\end{center}}
 	\end{frame}
 	
+	
+	\begin{frame}{Mesurer la fiabilité : FAR et FRR}
+		\begin{columns}[c]
+			\begin{column}{0.5\textwidth}
+				\small
+				\begin{tabular}{l p{3.2cm}}
+					\toprule
+					\textbf{Taux} & \textbf{Signification} \\
+					\midrule
+					FAR & Un imposteur est accepté (problème de \textbf{sécurité}) \\
+					FRR & Le vrai utilisateur est refusé (problème de \textbf{confort}) \\
+					\bottomrule
+				\end{tabular}
+				\vspace{0.3cm}
+				\begin{alertblock}{Compromis}
+					Seuil strict : FAR baisse, FRR monte.\\
+					Seuil souple : c'est l'inverse.
+				\end{alertblock}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\includegraphics[width=\textwidth]{photo5}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	
+	
+	
 	\input{parts/partie3-biometrie}   
 	
 \end{document}                
