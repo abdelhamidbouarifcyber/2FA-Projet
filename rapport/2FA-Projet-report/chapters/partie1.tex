@@ -1,0 +1,240 @@
+
+
+\chapter{Introduction et authentification par SMS (OTP)}
+\label{chap:introduction-sms}
+
+\section{Introduction générale}
+
+Aujourd'hui, nous utilisons plusieurs services numériques : réseaux sociaux,
+banques en ligne, messageries et plateformes d'études. Ces services contiennent
+des informations personnelles qu'il faut protéger.
+
+Pour accéder à un compte, l'utilisateur utilise généralement un identifiant
+et un mot de passe. Cependant, le mot de passe peut être volé, deviné ou
+récupéré par une attaque de phishing. Il ne suffit donc pas toujours à assurer
+la sécurité d'un compte.
+
+Pour renforcer cette sécurité, il existe l'authentification à deux facteurs
+(2FA). Elle demande deux preuves différentes avant d'autoriser l'accès.
+Dans cette partie, nous allons présenter les bases de l'authentification,
+puis expliquer le fonctionnement de la vérification par SMS (OTP).
+
+\section{Généralités sur l'authentification}
+
+\subsection{Définition}
+
+L'authentification est une méthode qui permet à un système de vérifier
+l'identité d'un utilisateur. Par exemple, lorsqu'un étudiant saisit son
+identifiant et son mot de passe pour accéder à une plateforme, le système
+vérifie ces informations avant d'autoriser la connexion.
+
+\subsection{Identification et authentification}
+
+Ces deux notions sont différentes :
+
+\begin{itemize}
+    \item \textbf{Identification :} indiquer qui nous sommes, par exemple
+    avec un nom d'utilisateur ou une adresse e-mail.
+    \item \textbf{Authentification :} prouver que nous sommes bien cette
+    personne, par exemple avec un mot de passe.
+\end{itemize}
+
+\noindent\textbf{Exemple :} l'étudiant indique son adresse e-mail pour
+s'identifier, puis saisit son mot de passe pour s'authentifier.
+
+\subsection{Pourquoi le mot de passe seul ne suffit-il pas ?}
+
+Le mot de passe est très utilisé, mais il présente plusieurs limites :
+
+\begin{itemize}
+    \item Il peut être faible ou facile à deviner.
+    \item Il peut être réutilisé sur plusieurs sites.
+    \item Il peut être volé ou exposé lors d'une fuite de données.
+    \item Il peut être récupéré à travers un faux site (phishing).
+\end{itemize}
+
+Ainsi, si une personne obtient le mot de passe, elle peut parfois accéder
+directement au compte. L'ajout d'un deuxième facteur permet de renforcer
+la protection \cite{nist63b4}.
+
+\subsection{Les trois facteurs d'authentification}
+
+Il existe trois grandes catégories de facteurs :
+
+\begin{enumerate}
+    \item \textbf{Ce que je connais :} une information que je connais,
+    comme un mot de passe, un code PIN ou une phrase secrète.
+    \item \textbf{Ce que je possède :} un objet que je possède, comme un
+    téléphone, une application d'authentification ou une clé de sécurité.
+    \item \textbf{Ce que je suis :} une caractéristique physique, comme
+    une empreinte digitale, le visage ou l'iris.
+\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Les trois facteurs d'authentification}
+    \label{tab:facteurs}
+    \small
+    \begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}X X@{}}
+        \toprule
+        \textbf{Facteur} & \textbf{Explication} & \textbf{Exemples} \\
+        \midrule
+        Connaissance & Ce que l'utilisateur connaît &
+        Mot de passe, code PIN \\
+        Possession & Ce que l'utilisateur possède &
+        Téléphone, application, clé de sécurité \\
+        Biométrie & Ce qui caractérise l'utilisateur &
+        Empreinte, visage, iris \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Principe de l'authentification à deux facteurs (2FA)}
+
+L'authentification à deux facteurs consiste à utiliser deux facteurs
+différents pour vérifier un utilisateur. Par exemple, le mot de passe
+représente le facteur de connaissance et le téléphone représente le facteur
+de possession.
+
+Avec une authentification simple, le système demande seulement un mot de
+passe. Avec le 2FA, il demande une deuxième preuve après la vérification
+du mot de passe.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=8mm and 10mm,
+        box/.style={draw, rounded corners, thick, align=center,
+                    minimum width=30mm, minimum height=10mm},
+        arrow/.style={-{Stealth}, thick}
+    ]
+        \node[box] (user) {Utilisateur};
+        \node[box, right=of user] (pass) {Mot de passe};
+        \node[box, right=of pass] (phone) {Deuxième facteur\\(téléphone)};
+        \node[box, below=of phone] (check) {Vérification};
+        \node[box, below left=of check] (yes) {Accès autorisé};
+        \node[box, below right=of check] (no) {Accès refusé};
+
+        \draw[arrow] (user) -- (pass);
+        \draw[arrow] (pass) -- (phone);
+        \draw[arrow] (phone) -- (check);
+        \draw[arrow] (check) -- (yes);
+        \draw[arrow] (check) -- (no);
+    \end{tikzpicture}
+    \caption{Principe général de l'authentification à deux facteurs}
+    \label{fig:principe-2fa}
+\end{figure}
+
+\section{Authentification par SMS (OTP)}
+
+\subsection{Définition de l'OTP}
+
+OTP signifie \textit{One-Time Password}, c'est-à-dire un mot de passe à
+usage unique. C'est un code temporaire envoyé à l'utilisateur pour vérifier
+qu'il possède le téléphone associé à son compte.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.95\textwidth]{images/etapes.png}
+	\caption{Les 4 étapes du processus OTP}
+	\label{fig:facteurs}
+\end{figure}
+
+\subsection{Fonctionnement du SMS OTP}
+
+Le fonctionnement se déroule généralement en six étapes :
+
+\begin{enumerate}
+    \item L'utilisateur saisit son identifiant et son mot de passe.
+    \item Le serveur vérifie les informations.
+    \item Si elles sont correctes, le serveur crée un code temporaire.
+    \item Le code est envoyé par SMS au numéro enregistré.
+    \item L'utilisateur saisit le code reçu.
+    \item Le serveur vérifie le code et autorise ou refuse l'accès.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=12mm and 20mm,
+        box/.style={draw, rounded corners, thick, align=center,
+                    minimum width=32mm, minimum height=11mm},
+        arrow/.style={-{Stealth}, thick}
+    ]
+        \node[box] (user) {Utilisateur};
+        \node[box, right=of user] (server) {Serveur};
+        \node[box, below=of server] (phone) {Téléphone};
+
+        \draw[arrow] (user) -- node[above, font=\scriptsize] {Identifiants} (server);
+        \draw[arrow] (server) -- node[right, font=\scriptsize] {Envoi du code} (phone);
+        \draw[arrow] (phone.west) -- ++(-18mm,0) |- 
+            node[left, font=\scriptsize] {SMS OTP} (user.south);
+        \draw[arrow] (user.east) -- ++(8mm,0) |- 
+            node[below, font=\scriptsize] {Saisie du code} (server.south west);
+    \end{tikzpicture}
+    \caption{Fonctionnement de l'authentification par SMS OTP}
+    \label{fig:sms-otp}
+\end{figure}
+
+\subsection{Avantages du SMS OTP}
+
+Cette méthode présente plusieurs avantages :
+
+\begin{itemize}
+    \item Elle est simple à utiliser.
+    \item Elle est facile à comprendre pour la plupart des utilisateurs.
+    \item Elle ne demande pas obligatoirement l'installation d'une application.
+    \item Elle fonctionne avec de nombreux téléphones capables de recevoir des SMS.
+\end{itemize}
+
+\subsection{Risques et limites du SMS OTP}
+
+Malgré ses avantages, cette méthode présente quelques risques :
+
+\begin{itemize}
+    \item \textbf{SIM Swapping :} un fraudeur peut réussir à faire transférer
+    le numéro de téléphone vers une autre carte SIM. Il peut alors recevoir
+    les codes envoyés par SMS.
+    \item \textbf{Interception des SMS :} dans certaines situations, un code
+    envoyé par SMS peut être exposé ou récupéré par une personne non autorisée.
+    \item \textbf{Phishing :} un faux site peut demander à l'utilisateur son
+    mot de passe et le code reçu par SMS.
+    \item \textbf{Dépendance au réseau :} sans couverture mobile ou en cas de
+    retard du message, l'utilisateur peut ne pas recevoir son code.
+\end{itemize}
+
+Le SMS OTP apporte donc une protection supplémentaire par rapport au mot de
+passe seul. Cependant, il reste moins résistant au phishing que certaines
+méthodes plus récentes. Le NIST recommande de prendre en compte les risques
+liés à l'utilisation du réseau téléphonique pour l'authentification
+\cite{nist63b4}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Résumé des avantages et des limites du SMS OTP}
+    \label{tab:bilan-sms}
+    \small
+    \begin{tabularx}{\textwidth}{@{}X X@{}}
+        \toprule
+        \textbf{Avantages} & \textbf{Limites} \\
+        \midrule
+        Simple à utiliser & Risque de SIM Swapping \\
+        Facile à comprendre & Risque d'interception \\
+        Pas d'application obligatoire & Vulnérable au phishing \\
+        Compatible avec de nombreux téléphones & Dépend du réseau mobile \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Synthèse}
+
+Dans cette partie, nous avons présenté le rôle de l'authentification et les
+limites du mot de passe seul. Nous avons également expliqué les trois facteurs
+d'authentification et le principe du 2FA.
+
+Ensuite, nous avons étudié le SMS OTP, une méthode qui ajoute un code temporaire
+à la connexion. Elle est simple et accessible, mais présente des risques comme
+le SIM Swapping, l'interception et le phishing.
+
+Dans la partie suivante, nous allons étudier l'authentification par application
+avec TOTP, notamment son fonctionnement, ses avantages et ses limites.

@@ -1,0 +1,53 @@
+\documentclass[12pt,a4paper]{report}
+
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
+
+
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Large ENTA DAKHLA\par}
+    \vspace{2cm}
+    {\huge\bfseries L'authentification à deux facteurs (2FA)\par}
+    \vspace{0.5cm}
+    {\Large Principes, mécanismes et analyse comparative\par}
+    \vfill
+    {\large Réalisé par : Abdelhamid BOUARIF\par}
+    \vspace{0.3cm}
+    {\large Année universitaire : 2026--2027\par}
+    \vfill
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\input{chapters/partie1}
+\input{chapters/partie2}
+\input{chapters/partie3}
+\input{chapters/partie4}
+
+\printbibliography
+
+\end{document}
