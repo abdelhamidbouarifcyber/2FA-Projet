@@ -1,0 +1,116 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\usepackage{graphicx}
+
+\title{L'Authentification Sécurisée}
+\subtitle{Partie 2 : TOTP}
+\author{MEDDAD ALI}
+\institute{ENTA}
+
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	\begin{frame}{Plan}
+		\tableofcontents
+	\end{frame}
+	
+	\section{Qu'est-ce que TOTP ?}
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.7\linewidth]{0_jOV004Lr9qZ8Qe5Z}
+		\caption{}
+		\label{fig:0jov004lr9qz8qe5z}
+	\end{figure}
+	\begin{frame}{Qu'est-ce que TOTP ?} 
+
+		\begin{block}{Définition}
+			\textbf{TOTP} = \textbf{Time-based One-Time Password} \\
+			Un code à 6 chiffres qui change toutes les \textbf{30 secondes}.
+		\end{block}
+		\pause
+		\begin{exampleblock}{Exemple}
+			Google Authenticator, Microsoft Authenticator
+		\end{exampleblock}
+		\pause
+		\begin{alertblock}{Attention}
+			Le code ne dure que 30 secondes, après il devient inutile.
+		\end{alertblock}
+	\end{frame}
+	
+	\section{Comment ça marche ?}
+	
+	\begin{frame}{Comment ça marche ?}
+		\begin{columns}
+			\column{0.48\textwidth}
+			\textbf{1. Inscription :}
+			\begin{enumerate}
+				\item<1-> Le serveur crée une \textbf{clé secrète $K$}
+				\item<2-> Il l'affiche en \textbf{QR Code}
+				\item<3-> Tu le scannes avec l'application
+			\end{enumerate}
+			
+			\column{0.48\textwidth}
+			\textbf{2. Connexion :}
+			\begin{itemize}
+				\item<4-> Tu ouvres l'application
+				\item<5-> Elle affiche un code : \textbf{482 910}
+				\item<6-> Tu le tapes avant 30s
+			\end{itemize}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{La formule de TOTP}
+		
+		\begin{block}{Explication}
+			\begin{itemize}
+				\item $K$ : la clé secrète partagée
+				\item $T_0 = 0$ : le point de départ
+				\item $30$ : la durée de vie du code en secondes
+				\item $T$ : le compteur qui change toutes les 30s
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	\section{Avantages et Limites}
+	
+	\begin{frame}{TOTP vs SMS}
+		\begin{columns}
+			\column{0.48\textwidth}
+			\begin{exampleblock}{Avantages de TOTP}
+				\begin{itemize}
+					\item Gratuit et simple
+					\item Fonctionne sans internet
+					\item Pas de SIM Swapping
+				\end{itemize}
+			\end{exampleblock}
+			
+			\column{0.48\textwidth}
+			\begin{alertblock}{Limites}
+				\begin{itemize}
+					\item Téléphone perdu = bloqué
+					\item Heure non synchronisée = erreur
+					\item Clé secrète volée = danger
+				\end{itemize}
+			\end{alertblock}
+		\end{columns}
+	\end{frame}
+	
+	\section{Conclusion}
+	
+	\begin{frame}{Conclusion}
+		\begin{itemize}
+			\item<1-> TOTP est plus sûr que le mot de passe seul
+			\item<2-> Plus sûr que le SMS
+			\item<3-> C'est la solution utilisée par Google, Facebook, GitHub
+		\end{itemize}
+		\pause
+		\begin{center}
+			\textbf{Merci pour votre attention ! \\ Des questions ?}
+		\end{center}
+	\end{frame}
+	
+\end{document}
