@@ -1,6 +1,274 @@
-% Partie 3 : Authentification biométrique
-% Remplacer ce commentaire par le contenu de la Partie 3.
+% !TeX root = ../main.tex
+% =====================================================================
+%  Partie 3 : Authentification biométrique
+%  Fichier : rapport/2FA-Projet-report/chapters/partie3.tex
+% =====================================================================
+
 \chapter{Authentification biométrique}
 \label{chap:biometrie}
 
-\textit{Contenu à ajouter par le membre responsable de la Partie 3.}
+% ---------------------------------------------------------------------
+% SECTION 1 : Introduction
+% ---------------------------------------------------------------------
+\section{Introduction}
+
+Les deux premiers facteurs d'authentification reposent sur un secret que
+l'on \emph{connaît} (mot de passe, code PIN) ou sur un objet que l'on
+\emph{possède} (téléphone, clé de sécurité). La biométrie introduit une
+troisième catégorie : ce que l'on \emph{est}. Au lieu de demander à
+l'utilisateur de retenir ou de transporter quelque chose, le système le
+reconnaît directement à partir d'une caractéristique de son corps ou de son
+comportement.
+
+Aujourd'hui, la biométrie est présente dans la vie quotidienne : la plupart
+des smartphones se déverrouillent avec une empreinte digitale ou le visage,
+et de nombreuses applications bancaires l'utilisent pour valider une
+opération. Ce chapitre présente son principe, son fonctionnement, la façon
+de mesurer sa fiabilité, ainsi que ses avantages et ses limites dans le
+cadre de l'authentification à deux facteurs.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/photo1}
+  \caption{La biométrie correspond au facteur \og ce que je suis \fg{}}
+  \label{fig:facteurs}
+\end{figure}
+
+% ---------------------------------------------------------------------
+% SECTION 2 : Définition et types
+% ---------------------------------------------------------------------
+\section{Définition et types de biométrie}
+
+\subsection{Définition}
+
+La \textbf{biométrie} est l'ensemble des techniques permettant de reconnaître
+une personne à partir de caractéristiques \textbf{physiques} ou
+\textbf{comportementales} qui lui sont propres. Pour être utilisable, une
+caractéristique biométrique doit être :
+\begin{itemize}
+  \item \textbf{universelle} : présente chez presque tout le monde ;
+  \item \textbf{unique} : suffisamment différente d'une personne à l'autre ;
+  \item \textbf{permanente} : stable dans le temps ;
+  \item \textbf{mesurable} : facile à capturer avec un capteur.
+\end{itemize}
+
+\subsection{Les deux grandes familles}
+
+On distingue la biométrie \emph{physique}, liée à l'anatomie, et la biométrie
+\emph{comportementale}, liée à la manière d'agir de la personne
+(figure~\ref{fig:exemples} et tableau~\ref{tab:types}).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/photo2}
+  \caption{Exemples de caractéristiques biométriques}
+  \label{fig:exemples}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{l l p{6.5cm}}
+    \toprule
+    \textbf{Famille} & \textbf{Exemple} & \textbf{Utilisation courante} \\
+    \midrule
+    Physique        & Empreinte digitale      & Smartphones, ordinateurs portables \\
+    Physique        & Reconnaissance faciale  & Face ID, Windows Hello \\
+    Physique        & Iris                    & Contrôle d'accès haute sécurité, aéroports \\
+    Comportementale & Voix                    & Serveurs vocaux bancaires \\
+    Comportementale & Frappe au clavier       & Détection de fraude en ligne \\
+    Comportementale & Signature               & Signature sur tablette \\
+    \bottomrule
+  \end{tabular}
+  \caption{Familles de biométrie et exemples d'utilisation}
+  \label{tab:types}
+\end{table}
+
+% ---------------------------------------------------------------------
+% SECTION 3 : Fonctionnement
+% ---------------------------------------------------------------------
+\section{Fonctionnement d'un système biométrique}
+
+Un système biométrique fonctionne en deux phases (figure~\ref{fig:processus}).
+
+\subsection{L'enrôlement}
+
+Lors de la première utilisation, le capteur lit la caractéristique (par
+exemple le doigt). Le logiciel en extrait des \textbf{points
+caractéristiques} (les \emph{minuties} pour une empreinte : bifurcations et
+fins de crêtes) et construit un \textbf{gabarit}. Le gabarit est un modèle
+mathématique et non une photo : on ne peut normalement pas reconstruire
+l'image d'origine à partir de lui. Il est ensuite stocké, de préférence dans
+une puce sécurisée de l'appareil (\emph{Secure Enclave} chez Apple,
+\emph{TEE} sous Android).
+
+\subsection{La vérification}
+
+À chaque connexion, une nouvelle capture est faite et comparée au gabarit
+enregistré. La comparaison ne donne jamais une correspondance parfaite : elle
+produit un \textbf{score de similarité}. Si ce score dépasse un
+\textbf{seuil} fixé, l'accès est accordé ; sinon il est refusé.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{images/photo3}
+  \caption{Les deux phases d'un système biométrique : enrôlement et vérification}
+  \label{fig:processus}
+\end{figure}
+
+\subsection{Vérification et identification}
+
+Il faut distinguer deux modes :
+\begin{itemize}
+  \item \textbf{Vérification (1 contre 1)} : l'utilisateur prétend être
+        quelqu'un, le système compare sa capture à \emph{un seul} gabarit.
+        C'est le cas du déverrouillage d'un téléphone.
+  \item \textbf{Identification (1 contre N)} : le système cherche
+        \emph{qui} est la personne parmi tous les gabarits d'une base.
+        C'est le cas de certains contrôles policiers.
+\end{itemize}
+Dans le cadre de la 2FA, on utilise toujours la \textbf{vérification}.
+
+% ---------------------------------------------------------------------
+% SECTION 4 : Fiabilité
+% ---------------------------------------------------------------------
+\section{Mesurer la fiabilité : FAR, FRR et EER}
+
+Comme la comparaison repose sur un score, un système biométrique peut se
+tromper de deux façons :
+\begin{itemize}
+  \item le \textbf{FAR} (\emph{False Acceptance Rate}, taux de fausse
+        acceptation) : proportion d'imposteurs acceptés par erreur. C'est un
+        problème de \textbf{sécurité} ;
+  \item le \textbf{FRR} (\emph{False Rejection Rate}, taux de faux rejet) :
+        proportion d'utilisateurs légitimes refusés. C'est un problème de
+        \textbf{confort}.
+\end{itemize}
+
+Ils se calculent ainsi :
+\[
+  \textrm{FAR} = \frac{\textrm{nombre d'imposteurs acceptés}}
+                    {\textrm{nombre total de tentatives d'imposteurs}}
+\]
+\[
+  \textrm{FRR} = \frac{\textrm{nombre de rejets d'utilisateurs légitimes}}
+                    {\textrm{nombre total de tentatives légitimes}}
+\]
+
+Ces deux taux varient en sens inverse selon le seuil choisi
+(figure~\ref{fig:farfrr}). Un seuil strict diminue le FAR mais augmente le
+FRR ; un seuil souple fait l'inverse. Le point où les deux courbes se croisent
+s'appelle l'\textbf{EER} (\emph{Equal Error Rate}) : plus il est bas, plus le
+système est précis. À titre d'exemple, Apple annonce une probabilité
+d'environ 1 sur 50\,000 qu'une autre personne déverrouille un appareil avec
+Touch ID, et 1 sur 1\,000\,000 avec Face ID.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.75\textwidth]{images/photo5}
+  \caption{Évolution du FAR et du FRR en fonction du seuil}
+  \label{fig:farfrr}
+\end{figure}
+
+% ---------------------------------------------------------------------
+% SECTION 5 : Biométrie et 2FA
+% ---------------------------------------------------------------------
+\section{La biométrie dans l'authentification à deux facteurs}
+
+Dans la pratique, la biométrie est rarement envoyée sur Internet. Elle sert
+le plus souvent à \textbf{déverrouiller localement} un secret stocké dans
+l'appareil :
+\begin{itemize}
+  \item sur un smartphone, l'empreinte ou le visage débloque une clé
+        cryptographique conservée dans la puce sécurisée ;
+  \item avec les \textbf{passkeys} (norme FIDO2/WebAuthn), cette clé signe
+        un défi envoyé par le site web, ce qui prouve l'identité sans
+        transmettre ni mot de passe ni donnée biométrique ;
+  \item les applications bancaires l'utilisent pour confirmer un virement.
+\end{itemize}
+
+On obtient ainsi deux facteurs réunis : l'appareil (\emph{ce que je
+possède}) et la biométrie (\emph{ce que je suis}). La donnée biométrique ne
+quitte jamais le téléphone, ce qui limite fortement les risques de vol à
+grande échelle.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/photo4}
+  \caption{Déverrouillage par empreinte digitale et par reconnaissance faciale}
+  \label{fig:smartphone}
+\end{figure}
+
+% ---------------------------------------------------------------------
+% SECTION 6 : Avantages et limites
+% ---------------------------------------------------------------------
+\section{Avantages et limites}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{p{7cm} p{7cm}}
+    \toprule
+    \textbf{Avantages} & \textbf{Limites} \\
+    \midrule
+    Rapide et très simple à utiliser
+      & \textbf{Non révocable} : une empreinte volée ne peut pas être changée \\
+    Rien à mémoriser ni à transporter
+      & Usurpation possible (faux doigt en silicone, photo, \emph{deepfake}) \\
+    Difficile à prêter ou à partager
+      & Erreurs possibles (FAR, FRR), doigt blessé, mauvais éclairage \\
+    Donnée stockée localement sur l'appareil
+      & Donnée \textbf{sensible} : risques pour la vie privée \\
+    \bottomrule
+  \end{tabular}
+  \caption{Avantages et limites de la biométrie}
+  \label{tab:avantages}
+\end{table}
+
+\subsection{Les attaques et les protections}
+
+L'attaque la plus connue est l'\textbf{attaque par présentation} : montrer
+au capteur une fausse empreinte ou une photo du visage. Pour s'en protéger,
+les systèmes modernes utilisent la \textbf{détection du vivant}
+(\emph{liveness detection}) : capteurs infrarouges et de profondeur pour le
+visage, mesure de la conductivité de la peau pour les empreintes
+.
+
+\subsection{Le respect de la vie privée}
+
+Les données biométriques sont des données personnelles particulièrement
+sensibles. Au Maroc, leur traitement est encadré par la \textbf{loi 09-08} et
+contrôlé par la \textbf{CNDP} ; en Europe, le RGPD les classe parmi
+les données \og sensibles \fg{}. C'est pourquoi les bonnes pratiques
+recommandent de conserver le gabarit uniquement sur l'appareil de
+l'utilisateur plutôt que dans une base centrale.
+
+% ---------------------------------------------------------------------
+% SECTION 7 : Conclusion
+% ---------------------------------------------------------------------
+\section{Conclusion}
+
+La biométrie apporte un facteur d'authentification à la fois pratique et
+difficile à transmettre à un tiers. Sa fiabilité se mesure grâce au FAR et au
+FRR, et dépend du compromis choisi entre sécurité et confort. Sa principale
+faiblesse est qu'elle n'est pas révocable : c'est pourquoi elle est
+recommandée comme \textbf{moyen de déverrouiller un secret local}, par
+exemple une passkey, plutôt que comme un mot de passe envoyé à un serveur
+. Utilisée ainsi, elle constitue l'une des formes de 2FA les plus
+simples et les plus sûres.
+
+% ---------------------------------------------------------------------
+% SECTION 8 : Références (sources de ce chapitre uniquement)
+% ---------------------------------------------------------------------
+\section*{Références}
+\addcontentsline{toc}{section}{Références}
+\begin{itemize}
+  \item CNIL, \textit{Biométrie}, \url{https://www.cnil.fr/fr/biometrie}.
+  \item NIST, \textit{SP 800-63B -- Digital Identity Guidelines:
+        Authentication and Lifecycle Management}.
+  \item ISO/IEC 19795-1, \textit{Biometric performance testing and reporting}.
+  \item ISO/IEC 30107-3, \textit{Biometric presentation attack detection}.
+  \item FIDO Alliance, \textit{FIDO2 : WebAuthn et CTAP},
+        \url{https://fidoalliance.org/fido2/}.
+  \item CNDP, \textit{Loi n° 09-08 relative à la protection des personnes
+        physiques à l'égard du traitement des données à caractère personnel},
+        \url{https://www.cndp.ma}.
+\end{itemize}
