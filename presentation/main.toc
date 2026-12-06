@@ -1,1 +1,5 @@
 \babel@toc {french}{}\relax 
+\beamer@sectionintoc {1}{Qu'est-ce que TOTP ?}{9}{0}{1}
+\beamer@sectionintoc {2}{Comment ça marche ?}{13}{0}{2}
+\beamer@sectionintoc {3}{Avantages et Limites}{20}{0}{3}
+\beamer@sectionintoc {4}{Conclusion}{21}{0}{4}
