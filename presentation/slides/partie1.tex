@@ -1,69 +1,61 @@
 
-\documentclass[aspectratio=169,11pt]{beamer}
-
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[french]{babel}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{multimedia}
-\usetheme{Madrid}
 
 \author{Abdelhamid BOUARIF}
-\institute{ENTA DAKHLA}
+
 \date{\today}
 
-\begin{document}
+
 	
 	\begin{frame}[plain]
 		\titlepage
 	\end{frame}
 	
 	
+	
 	\begin{frame}{Introduction}
 		
-		\begin{columns}[c]
+		\begin{columns}[T,onlytextwidth]
 			
-			% Colonne gauche : les informations
-			\begin{column}{0.68\textwidth}
+		
+			\begin{column}{0.59\textwidth}
 				
-				\begin{block}{Contexte}
-					Aujourd'hui, nous utilisons des comptes numériques
-					qui contiennent des informations importantes et personnelles.
-					Il est donc important de bien les protéger.
+				\begin{block}{\textbf{Contexte}}
+					Nos comptes numériques contiennent des
+					informations personnelles et sensibles
+					qui nécessitent une protection renforcée.
 				\end{block}
 				
-				\vspace{0.2cm}
+				\vspace{0.3cm}
 				
-				\begin{block}{Problématique}
-					L'utilisation d'un simple mot de passe est-elle suffisante
-					pour garantir la sécurité d'un compte ?
-				\end{block}
-				
-				\vspace{0.2cm}
-				
-				\begin{exampleblock}{Objectif}
-					Présenter l'authentification à deux facteurs (2FA),
-					ses principes et son fonctionnement à travers
-					l'exemple du code OTP envoyé par SMS.
-				\end{exampleblock}
+				\begin{alertblock}{\textbf{Problématique}}
+					Un simple mot de passe suffit-il à garantir
+					la sécurité d'un compte ?
+				\end{alertblock}
 				
 			\end{column}
 			
 			
-			\begin{column}{0.30\textwidth}
+			\begin{column}{0.37\textwidth}
 				\centering
 				\includegraphics[
 				width=\linewidth,
-				height=0.95\textheight,
+				height=5cm,
 				keepaspectratio
 				]{images/intro.png}
 			\end{column}
 			
 		\end{columns}
 		
+		\vspace{0.35cm}
+		
+		\begin{exampleblock}{\textbf{Objectif}}
+			Présenter les principes et le fonctionnement de
+			l'authentification à deux facteurs (2FA), à travers
+			l'exemple du code OTP envoyé par SMS.
+		\end{exampleblock}
+		
 	\end{frame}
+	
 	
 	\begin{frame}{Pourquoi renforcer l'authentification ?}
 		

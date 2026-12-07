@@ -15,4 +15,19 @@
 \contentsline {section}{\numberline {1.4}Synthèse}{6}{section.1.4}%
 \contentsline {chapter}{\numberline {2}Authentification par application (TOTP)}{7}{chapter.2}%
 \contentsline {chapter}{\numberline {3}Authentification biométrique}{8}{chapter.3}%
-\contentsline {chapter}{\numberline {4}Clés de sécurité, comparaison et conclusion}{9}{chapter.4}%
+\contentsline {section}{\numberline {3.1}Introduction}{8}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Définition et types de biométrie}{8}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Définition}{8}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Les deux grandes familles}{9}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Fonctionnement d'un système biométrique}{9}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}L'enrôlement}{9}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}La vérification}{10}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Vérification et identification}{10}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Mesurer la fiabilité : FAR, FRR et EER}{10}{section.3.4}%
+\contentsline {section}{\numberline {3.5}La biométrie dans l'authentification à deux facteurs}{11}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Avantages et limites}{11}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Les attaques et les protections}{11}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Le respect de la vie privée}{12}{subsection.3.6.2}%
+\contentsline {section}{\numberline {3.7}Conclusion}{12}{section.3.7}%
+\contentsline {section}{Références}{13}{section*.2}%
+\contentsline {chapter}{\numberline {4}Clés de sécurité, comparaison et conclusion}{14}{chapter.4}%
