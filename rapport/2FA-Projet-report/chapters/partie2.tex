@@ -1,6 +1,369 @@
-% Partie 2 : Authentification par application (TOTP)
-% Remplacer ce commentaire par le contenu de la Partie 2.
-\chapter{Authentification par application (TOTP)}
+
+\definecolor{totpblue}{RGB}{30,90,160}
+\definecolor{totpgreen}{RGB}{30,130,80}
+\definecolor{totpred}{RGB}{190,45,45}
+\definecolor{totpgray}{RGB}{245,245,245}
+
+\newtcolorbox{totpdef}[1][]{colback=totpblue!6,colframe=totpblue,
+  fonttitle=\bfseries,title=Définition,breakable,#1}
+\newtcolorbox{totpnote}[1][]{colback=totpgreen!6,colframe=totpgreen,
+  fonttitle=\bfseries,title=À retenir,breakable,#1}
+\newtcolorbox{totpwarn}[1][]{colback=totpred!6,colframe=totpred,
+  fonttitle=\bfseries,title=Attention,breakable,#1}
+
+\lstdefinestyle{totpcode}{
+  backgroundcolor=\color{totpgray},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{totpblue}\bfseries,
+  commentstyle=\color{totpgreen}\itshape,
+  stringstyle=\color{totpred},
+  numbers=left, numberstyle=\tiny\color{gray},
+  frame=single, rulecolor=\color{gray!50},
+  breaklines=true, showstringspaces=false, tabsize=4
+}
+
+% Usage : \totpimage[largeur]{nom_image}{legende}
+% Cherche images/nom_image en .png, .jpg, .jpeg, .pdf
+\newcommand{\totpimage}[3][0.8]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{images/#2.png}{%
+      \includegraphics[width=#1\linewidth]{images/#2.png}}{%
+    \IfFileExists{images/#2.jpg}{%
+      \includegraphics[width=#1\linewidth]{images/#2.jpg}}{%
+    \IfFileExists{images/#2.jpeg}{%
+      \includegraphics[width=#1\linewidth]{images/#2.jpeg}}{%
+    \IfFileExists{images/#2.pdf}{%
+      \includegraphics[width=#1\linewidth]{images/#2.pdf}}{%
+      \fbox{\parbox[c][5cm][c]{#1\linewidth}{\centering
+        \textbf{[ IMAGE MANQUANTE ]}\\[4pt] \texttt{images/#2}}}}}}}%
+    \caption{#3}
+  \end{figure}}
+
+%--------------------------------------------------------------
+\chapter{L'authentification par TOTP}
 \label{chap:totp}
 
-\textit{Contenu à ajouter par le membre responsable de la Partie 2.}
+\section{Introduction}
+Le mot de passe seul ne suffit plus à protéger un compte : il peut être
+deviné, volé lors d'une fuite de données, ou récupéré par hameçonnage
+(\emph{phishing}). Pour répondre à ce problème, l'\textbf{authentification
+à deux facteurs} (2FA) ajoute un second élément de preuve, en plus de ce que
+l'utilisateur \emph{connaît} (son mot de passe).
+
+Parmi les méthodes de second facteur, le \textbf{TOTP} (\emph{Time-based
+One-Time Password}) est l'une des plus répandues. Il est utilisé par de
+nombreux services tels que Google, GitHub, Microsoft ou Facebook. Ce chapitre
+présente son principe, son fonctionnement mathématique, ses avantages, ses
+limites et les bonnes pratiques d'utilisation.
+
+\section{Qu'est-ce que le TOTP ?}
+
+\begin{totpdef}
+Le \textbf{TOTP} (\emph{Time-based One-Time Password}) est un mot de passe à
+usage unique, généralement composé de \textbf{6 chiffres}, qui est
+\textbf{recalculé toutes les 30 secondes} à partir d'une \textbf{clé secrète}
+partagée et de l'\textbf{heure courante}.
+\end{totpdef}
+
+Le TOTP s'appuie sur deux normes de l'IETF :
+\begin{itemize}
+  \item la \textbf{RFC 4226} (2005) qui définit le \textbf{HOTP}
+        (\emph{HMAC-based One-Time Password}), fondé sur un compteur ;
+  \item la \textbf{RFC 6238} (2011) qui définit le \textbf{TOTP}, une
+        extension du HOTP où le compteur est remplacé par le temps.
+\end{itemize}
+
+Le code est généré par une application d'authentification installée sur le
+téléphone, par exemple \textbf{Google Authenticator}, \textbf{Microsoft
+Authenticator}, \textbf{Authy} ou \textbf{FreeOTP}.
+
+% image1 : capture d'une application d'authentification avec un code
+\totpimage[0.6]{image1}{Exemple d'application d'authentification affichant
+un code TOTP.}
+
+\section{Principe de fonctionnement}
+
+Le fonctionnement du TOTP se déroule en deux phases : l'\emph{inscription}
+(une seule fois) puis l'\emph{authentification} (à chaque connexion).
+
+\subsection{Phase 1 : l'inscription (enrôlement)}
+\begin{enumerate}
+  \item L'utilisateur active la double authentification sur le service.
+  \item Le serveur génère une \textbf{clé secrète $K$} aléatoire.
+  \item Le serveur affiche $K$ sous forme de \textbf{QR Code}.
+  \item L'utilisateur \textbf{scanne} le QR Code avec son application : la
+        clé $K$ est alors stockée sur le téléphone.
+  \item L'utilisateur saisit un premier code pour \textbf{confirmer} que
+        l'enrôlement a réussi.
+\end{enumerate}
+
+Le QR Code contient en réalité une adresse de type \verb|otpauth://| :
+
+\begin{lstlisting}[style=totpcode,caption={Exemple d'URI contenue dans un QR Code TOTP}]
+otpauth://totp/MonService:ali@example.com
+   ?secret=JBSWY3DPEHPK3PXP
+   &issuer=MonService
+   &algorithm=SHA1
+   &digits=6
+   &period=30
+\end{lstlisting}
+
+La clé \texttt{secret} est encodée en \textbf{Base32}. Les paramètres
+\texttt{digits} et \texttt{period} indiquent la longueur du code (6) et sa
+durée de vie (30 secondes).
+
+% image2 : QR Code d'enrolement
+\totpimage[0.5]{image2}{QR Code d'enrôlement contenant la clé secrète.}
+
+\subsection{Phase 2 : l'authentification}
+\begin{enumerate}
+  \item L'utilisateur saisit son identifiant et son mot de passe.
+  \item Le serveur demande le code TOTP.
+  \item L'application calcule le code à partir de $K$ et de l'heure.
+  \item L'utilisateur saisit le code \textbf{avant l'expiration des 30
+        secondes}.
+  \item Le serveur recalcule le code de son côté avec la \textbf{même clé}
+        $K$ et la \textbf{même heure}. Si les deux codes sont identiques,
+        l'accès est accordé.
+\end{enumerate}
+
+\begin{totpnote}
+Aucune information ne circule entre le téléphone et le serveur au moment du
+calcul : chacun calcule le code \textbf{de son côté}. C'est pourquoi le TOTP
+\textbf{fonctionne sans connexion Internet} sur le téléphone.
+\end{totpnote}
+
+% image3 : schema global du fonctionnement
+\totpimage[0.9]{image3}{Schéma global du fonctionnement du TOTP.}
+
+\section{Fondements mathématiques}
+
+\subsection{Le compteur de temps}
+Le TOTP remplace le compteur du HOTP par un compteur lié au temps :
+\begin{equation}
+  T = \left\lfloor \frac{t - T_0}{X} \right\rfloor
+  \label{eq:compteur}
+\end{equation}
+où :
+\begin{itemize}
+  \item $t$ est l'heure courante (en secondes, temps UNIX) ;
+  \item $T_0$ est l'instant de départ, avec $T_0 = 0$ (1\textsuperscript{er}
+        janvier 1970) ;
+  \item $X$ est la durée de validité d'un code, avec $X = 30$ secondes ;
+  \item $\lfloor\cdot\rfloor$ désigne la partie entière.
+\end{itemize}
+Le compteur $T$ reste donc constant pendant 30 secondes, puis augmente de 1.
+
+\subsection{Calcul du code}
+Le code est ensuite obtenu avec la fonction HOTP :
+\begin{equation}
+  \mathrm{TOTP}(K, T) = \mathrm{HOTP}(K, T)
+  = \mathrm{Truncate}\big(\mathrm{HMAC\text{-}SHA1}(K, T)\big) \bmod 10^{d}
+  \label{eq:totp}
+\end{equation}
+avec $d = 6$ le nombre de chiffres du code.
+
+\subsection{Étapes détaillées du calcul}
+\begin{enumerate}
+  \item \textbf{Calcul de $T$} avec l'équation~\eqref{eq:compteur}.
+  \item \textbf{Calcul du HMAC} : $H = \mathrm{HMAC\text{-}SHA1}(K, T)$.
+        On obtient un résultat de 20 octets (160 bits).
+  \item \textbf{Troncature dynamique} :
+    \begin{itemize}
+      \item on prend les 4 derniers bits de $H$ : c'est le \emph{décalage}
+            (\texttt{offset}), compris entre 0 et 15 ;
+      \item on extrait 4 octets de $H$ à partir de cet \texttt{offset} ;
+      \item on met à 0 le bit de poids fort (pour obtenir un entier positif).
+    \end{itemize}
+  \item \textbf{Réduction modulo} $10^6$ pour obtenir un code à 6 chiffres
+        (avec des zéros à gauche si nécessaire).
+\end{enumerate}
+
+\begin{totpnote}
+La fonction \textbf{HMAC} garantit que seul celui qui connaît la clé $K$ peut
+produire le bon code. Même en connaissant plusieurs codes passés, il est
+impossible de retrouver $K$ ou de prévoir le code suivant.
+\end{totpnote}
+
+\subsection{Exemple numérique}
+La RFC 6238 fournit un vecteur de test : avec la clé ASCII
+\texttt{12345678901234567890}, l'algorithme SHA-1 et un code à 8 chiffres, à
+l'instant $t = 59$ secondes on obtient :
+\[
+  T = \left\lfloor \frac{59 - 0}{30} \right\rfloor = 1
+  \qquad\Longrightarrow\qquad
+  \mathrm{TOTP} = 94287082 .
+\]
+Les 6 derniers chiffres donnent le code à 6 chiffres : \textbf{287082}.
+
+\section{Vérification côté serveur}
+
+Les horloges du téléphone et du serveur ne sont jamais parfaitement
+synchronisées, et l'utilisateur met quelques secondes à saisir le code. Le
+serveur accepte donc généralement une \textbf{fenêtre de tolérance} : il
+calcule les codes pour $T-1$, $T$ et $T+1$ et accepte l'un d'eux.
+
+\begin{lstlisting}[style=totpcode,caption={Principe de la vérification avec fenêtre de tolérance}]
+fonction verifier(code_saisi, K, t):
+    T = floor(t / 30)
+    pour i dans [-1, 0, +1]:
+        si code_saisi == TOTP(K, T + i):
+            retourner VRAI
+    retourner FAUX
+\end{lstlisting}
+
+Pour renforcer la sécurité, le serveur doit aussi :
+\begin{itemize}
+  \item \textbf{refuser la réutilisation} d'un code déjà accepté
+        (protection contre le \emph{rejeu}) ;
+  \item \textbf{limiter le nombre de tentatives} (contre la force brute :
+        il n'y a que $10^6$ codes possibles).
+\end{itemize}
+
+\section{Exemple d'implémentation en Python}
+
+Voici une implémentation simple du TOTP conforme à la RFC 6238, utilisant
+uniquement la bibliothèque standard de Python.
+
+\begin{lstlisting}[style=totpcode,language=Python,caption={Génération d'un code TOTP en Python}]
+import hmac, hashlib, struct, time, base64
+
+def totp(secret_base32, digits=6, period=30):
+    # 1. Decode the Base32 secret key K
+    key = base64.b32decode(secret_base32, casefold=True)
+
+    # 2. Time counter T = floor(t / 30)
+    counter = int(time.time() // period)
+
+    # 3. HMAC-SHA1(K, T) with T on 8 bytes (big endian)
+    msg = struct.pack(">Q", counter)
+    h = hmac.new(key, msg, hashlib.sha1).digest()
+
+    # 4. Dynamic truncation
+    offset = h[-1] & 0x0F
+    code = struct.unpack(">I", h[offset:offset + 4])[0] & 0x7FFFFFFF
+
+    # 5. Reduce modulo 10^digits
+    return str(code % (10 ** digits)).zfill(digits)
+
+print(totp("JBSWY3DPEHPK3PXP"))
+\end{lstlisting}
+
+% image4 : capture de l'execution du programme Python
+\totpimage[0.8]{image4}{Résultat de l'exécution du programme.}
+
+\section{Avantages et limites}
+
+\subsection{Avantages}
+\begin{itemize}
+  \item \textbf{Gratuit et simple} : aucune carte SIM ni matériel spécial.
+  \item \textbf{Fonctionne hors ligne} : le téléphone n'a pas besoin de
+        réseau pour générer le code.
+  \item \textbf{Pas de SIM Swapping} : contrairement au SMS, le code ne
+        transite pas par le réseau téléphonique.
+  \item \textbf{Code à durée limitée} : un code volé devient inutile en
+        quelques secondes.
+  \item \textbf{Standard ouvert} : compatible avec de nombreuses
+        applications et services.
+\end{itemize}
+
+\subsection{Limites}
+\begin{itemize}
+  \item \textbf{Perte du téléphone} : sans sauvegarde, l'accès au compte est
+        bloqué.
+  \item \textbf{Horloge désynchronisée} : un décalage d'heure provoque des
+        codes refusés.
+  \item \textbf{Clé secrète partagée} : si $K$ est volée (serveur piraté,
+        capture du QR Code), l'attaquant peut générer des codes valides.
+  \item \textbf{Non résistant au phishing en temps réel} : un faux site peut
+        relayer le code à l'attaquant dans les 30 secondes.
+\end{itemize}
+
+\begin{totpwarn}
+Le TOTP améliore fortement la sécurité, mais il ne protège pas contre un site
+de hameçonnage qui retransmet immédiatement le code saisi. Les clés de
+sécurité matérielles (FIDO2/WebAuthn) offrent une meilleure protection contre
+cette attaque.
+\end{totpwarn}
+
+\section{Comparaison avec d'autres méthodes}
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Critère} & \textbf{SMS} & \textbf{TOTP} & \textbf{Clé FIDO2} \\
+    \midrule
+    Coût                     & Faible      & Gratuit & Élevé (matériel) \\
+    Fonctionne hors ligne    & Non         & Oui     & Oui \\
+    Risque de SIM Swapping   & Oui         & Non     & Non \\
+    Résistance au phishing   & Faible      & Moyenne & Forte \\
+    Facilité d'utilisation   & Très simple & Simple  & Simple \\
+    \bottomrule
+  \end{tabular}
+  \caption{Comparaison du SMS, du TOTP et des clés de sécurité.}
+  \label{tab:comparaison}
+\end{table}
+
+Le tableau~\ref{tab:comparaison} montre que le TOTP constitue un bon
+compromis entre sécurité, coût et simplicité.
+
+\section{Principales attaques et protections}
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.27\linewidth}p{0.30\linewidth}p{0.33\linewidth}@{}}
+    \toprule
+    \textbf{Attaque} & \textbf{Principe} & \textbf{Protection} \\
+    \midrule
+    Hameçonnage en temps réel & Un faux site relaie le code à l'attaquant &
+      Vérifier l'URL ; utiliser FIDO2 \\
+    Vol de la clé secrète & Piratage du serveur ou capture du QR Code &
+      Chiffrer les clés côté serveur ; ne pas partager le QR Code \\
+    Logiciel malveillant & Le malware lit le code ou l'écran &
+      Mettre à jour l'appareil ; utiliser un antivirus \\
+    Force brute & Essai de tous les codes possibles &
+      Limiter le nombre de tentatives \\
+    Rejeu & Réutilisation d'un code déjà valide &
+      Refuser un code déjà utilisé \\
+    \bottomrule
+  \end{tabular}
+  \caption{Attaques possibles contre le TOTP et contre-mesures.}
+  \label{tab:attaques}
+\end{table}
+
+\section{Bonnes pratiques}
+
+\subsection{Pour l'utilisateur}
+\begin{itemize}
+  \item Conserver les \textbf{codes de secours} (\emph{backup codes}) dans un
+        endroit sûr.
+  \item Activer la \textbf{synchronisation ou la sauvegarde chiffrée} de
+        l'application d'authentification.
+  \item Ne \textbf{jamais communiquer} un code TOTP, même au prétendu
+        support technique.
+  \item Vérifier l'adresse du site avant de saisir un code.
+\end{itemize}
+
+\subsection{Pour le développeur}
+\begin{itemize}
+  \item Générer des clés \textbf{aléatoires} d'au moins 160 bits.
+  \item \textbf{Chiffrer} les clés secrètes dans la base de données.
+  \item Accepter une fenêtre de tolérance \textbf{réduite} ($\pm 1$ période).
+  \item Mettre en place la \textbf{limitation des tentatives} et le refus des
+        codes rejoués.
+  \item Proposer une procédure de \textbf{récupération} du compte.
+\end{itemize}
+
+\section{Conclusion}
+Le TOTP est une solution d'authentification forte \textbf{simple, gratuite et
+largement adoptée}. En combinant une clé secrète partagée et l'heure courante,
+il produit des codes à usage unique qui expirent en 30 secondes, ce qui le
+rend nettement plus sûr que le mot de passe seul et que le SMS. Il présente
+cependant des limites (perte du téléphone, vol de la clé, hameçonnage en temps
+réel) qui doivent être compensées par de bonnes pratiques ou par des
+solutions plus robustes comme les clés de sécurité FIDO2. Il reste néanmoins
+un excellent compromis pour sécuriser efficacement un compte au quotidien.

@@ -1,0 +1,208 @@
+
+\section{Clés de sécurité et passkeys}
+
+\begin{frame}{Les clés de sécurité (FIDO2)}
+	\begin{columns}[c]
+		\column{0.55\textwidth}
+		\begin{itemize}
+			\item Petit objet physique : \textbf{USB}, \textbf{NFC} ou \textbf{Bluetooth}
+			\item Exemple le plus connu : la \textbf{YubiKey}
+			\item Facteur \emph{ce que j'ai}, comme le téléphone
+			pour le SMS, mais beaucoup plus solide
+		\end{itemize}
+		\vspace{0.2cm}
+		\begin{block}{FIDO2 = WebAuthn + CTAP}
+			\textbf{WebAuthn} : intégré aux navigateurs (Chrome, Firefox, Safari, Edge)\\[0.1cm]
+			\textbf{CTAP} : fait communiquer l'appareil avec la clé
+		\end{block}
+		
+		\column{0.42\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/partie4/yubikey-gamme.png}\\[0.1cm]
+		{\scriptsize Différents modèles de YubiKey (USB-A, USB-C, Lightning)}
+	\end{columns}
+\end{frame}
+
+
+\begin{frame}{Comment ça marche ?}
+	\begin{columns}[T]
+		\column{0.48\textwidth}
+		\begin{block}{1. Inscription}
+			La clé crée une \textbf{paire de clés} propre à chaque site :
+			\begin{itemize}
+				\item \textbf{Clé privée} : reste toujours dans la clé
+				\item \textbf{Clé publique} : envoyée au site
+			\end{itemize}
+		\end{block}
+		
+		\column{0.48\textwidth}
+		\begin{block}{2. Connexion}
+			\begin{enumerate}
+				\item Le site envoie un \textbf{défi}
+				\item La clé le \textbf{signe}
+				\item Le site \textbf{vérifie} la signature
+			\end{enumerate}
+		\end{block}
+	\end{columns}
+	\vspace{0.4cm}
+	\begin{alertblock}{À retenir}
+		La clé privée ne sort jamais de la clé :
+		\textbf{aucun secret réutilisable ne circule sur Internet}.
+	\end{alertblock}
+\end{frame}
+
+
+\begin{frame}{Pourquoi c'est si sûr ?}
+	\begin{itemize}
+		\item[\textcolor{green!50!black}{$\checkmark$}] \textbf{Résiste au phishing} :
+		la clé est liée au vrai site et ne fonctionne pas sur un faux site
+		\item[\textcolor{green!50!black}{$\checkmark$}] \textbf{Rien à voler sur le serveur} :
+		le site ne stocke que des clés publiques
+		\item[\textcolor{green!50!black}{$\checkmark$}] \textbf{Rapide} :
+		il suffit de toucher la clé
+	\end{itemize}
+	\vspace{0.4cm}
+	\begin{exampleblock}{Différence avec le TOTP}
+		Le code TOTP peut être tapé sur un \textbf{faux site} et réutilisé par le pirate.\\
+		La clé FIDO2, elle, \textbf{vérifie le nom du site} avant de répondre.
+	\end{exampleblock}
+\end{frame}
+
+
+\begin{frame}{Exemple concret : la YubiKey 5 NFC}
+	\begin{columns}[c]
+		\column{0.32\textwidth}
+		\centering
+		\includegraphics[height=0.62\textheight]{images/partie4/yubikey-5.png}
+		
+		\column{0.64\textwidth}
+		\begin{itemize}
+			\item Prix : \textbf{69,60\,€} TTC (site officiel Yubico)
+			\item Connexion en \textbf{USB-A} ou en \textbf{NFC} avec un téléphone
+			\item Jusqu'à \textbf{100 passkeys} stockées
+			\item Gère aussi le \textbf{TOTP} : remplace Google Authenticator
+			\item Sans batterie, résiste à l'eau et à la poussière (\textbf{IP68})
+		\end{itemize}
+		\vspace{0.2cm}
+		{\scriptsize Source : yubico.com/fr, fiche produit YubiKey 5 NFC}
+	\end{columns}
+\end{frame}
+
+
+\begin{frame}{Les passkeys : FIDO2 sans mot de passe}
+	\begin{columns}[c]
+		\column{0.52\textwidth}
+		\begin{itemize}
+			\item La même technologie FIDO2, mais \textbf{sans mot de passe}
+			\item Stockées dans le \textbf{téléphone} ou le \textbf{PC}
+			\item Déverrouillées par \textbf{Face ID}, une \textbf{empreinte} ou un \textbf{code PIN}
+			\item La biométrie \textbf{reste sur l'appareil} : elle n'est jamais envoyée au site
+		\end{itemize}
+		
+		\column{0.45\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/partie4/passkey-faceid.png}
+	\end{columns}
+	\vspace{0.3cm}
+	\begin{block}{En chiffres}
+		\centering
+		$\approx$ \textbf{7 milliards} de passkeys utilisées dans le monde\\
+		{\scriptsize Source : FIDO Alliance, octobre 2026}
+	\end{block}
+\end{frame}
+
+
+\begin{frame}{Les limites}
+	\begin{columns}[c]
+		\column{0.55\textwidth}
+		\begin{itemize}
+			\item[\textcolor{red!70!black}{$\times$}] \textbf{Coût} : environ 70\,€ par clé,
+			et il en faut une de secours
+			\item[\textcolor{red!70!black}{$\times$}] \textbf{Perte} : sans clé de secours,
+			l'accès au compte est bloqué
+			\item[\textcolor{red!70!black}{$\times$}] \textbf{Compatibilité} :
+			pas encore acceptée partout
+		\end{itemize}
+		
+		\column{0.42\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/partie4/limites-icones.png}
+	\end{columns}
+	\vspace{0.3cm}
+	\begin{alertblock}{Le vrai point faible : la récupération du compte}
+		Si le compte peut être récupéré par SMS, le pirate passera par là :
+		la protection de la clé est perdue.
+	\end{alertblock}
+\end{frame}
+
+
+\section{Comparaison et conclusion}
+
+% Cellule sur deux lignes dans le tableau (sans package supplémentaire)
+\providecommand{\pqcell}[1]{{\renewcommand{\arraystretch}{1}\begin{tabular}{@{}c@{}}#1\end{tabular}}}
+
+\begin{frame}{Comparaison des quatre méthodes}
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\renewcommand{\arraystretch}{1.7}
+	\begin{tabular}{|l|c|c|c|c|}
+		\hline
+		& \textbf{SMS} & \textbf{TOTP} & \textbf{Biométrie} & \textbf{FIDO2 / Passkeys} \\
+		\hline
+		\textbf{Sécurité}
+		& \textcolor{red!70!black}{Faible}
+		& \textcolor{orange!90!black}{Moyenne}
+		& \textcolor{orange!90!black}{Moyenne}
+		& \textcolor{green!50!black}{\textbf{Très forte}} \\
+		\hline
+		\textbf{Anti-phishing}
+		& \textcolor{red!70!black}{Non}
+		& \textcolor{red!70!black}{Non}
+		& \textcolor{orange!90!black}{Selon l'usage}
+		& \textcolor{green!50!black}{\textbf{Oui}} \\
+		\hline
+		\textbf{Prix} & Gratuit & Gratuit & Inclus
+		& \pqcell{Passkeys : gratuit\\Clé : $\approx$ 70\,€} \\
+		\hline
+		\textbf{Facilité} & Très facile & Facile & Très facile & Très facile \\
+		\hline
+		\textbf{Risques}
+		& \pqcell{SIM swapping,\\interception}
+		& \pqcell{Phishing,\\vol du secret}
+		& \pqcell{Données perso,\\faux positifs}
+		& Perte de la clé \\
+		\hline
+	\end{tabular}
+\end{frame}
+
+
+\begin{frame}{Conclusion}
+	\begin{itemize}
+		\item Le mot de passe seul \textbf{ne suffit plus}
+		\item Toute double authentification est mieux que rien,
+		\textbf{mais elles ne se valent pas}
+	\end{itemize}
+	\vspace{0.2cm}
+	\begin{block}{Classement}
+		\centering
+		SMS $<$ TOTP $<$ Biométrie $<$ \textbf{Clés FIDO2 / Passkeys}
+	\end{block}
+	\begin{exampleblock}{Recommandation}
+		Activer les \textbf{passkeys} ou une \textbf{clé FIDO2}, sinon le TOTP,
+		et garder le SMS en dernier recours.
+	\end{exampleblock}
+	\vspace{0.2cm}
+	\begin{center}
+		\large L'avenir : \textbf{la connexion sans mot de passe}
+	\end{center}
+\end{frame}
+
+
+\begin{frame}
+	\centering
+	\vfill
+	{\Huge Merci de votre attention !}\\[0.8cm]
+	{\Large Des questions ?}
+	\vfill
+\end{frame}

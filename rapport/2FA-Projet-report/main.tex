@@ -1,43 +1,84 @@
 \documentclass[12pt,a4paper]{report}
 
-
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
 
-
 \usepackage{geometry}
 \geometry{margin=2.5cm}
-
 
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 
+% Packages necessaires au chapitre TOTP
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
 
 \usepackage{csquotes}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \addbibresource{references.bib}
 
-
 \usepackage[hidelinks]{hyperref}
+
+% Couleurs de la page de garde
+\definecolor{titrecolor}{RGB}{20,80,160}
+\definecolor{soustitre}{RGB}{90,90,90}
 
 \begin{document}
 
 \begin{titlepage}
     \centering
-    {\Large ENTA DAKHLA\par}
-    \vspace{2cm}
-    {\huge\bfseries L'authentification à deux facteurs (2FA)\par}
+
+    % Logo de l'ecole (mettre le fichier dans images/logo_enta.png)
+    \IfFileExists{images/logo.png}{%
+        \includegraphics[height=3.2cm]{images/logo.png}%
+    }{%
+        \fbox{\parbox[c][3cm][c]{5cm}{\centering LOGO ENTA}}%
+    }\par
+
     \vspace{0.5cm}
-    {\Large Principes, mécanismes et analyse comparative\par}
+    {\Large\bfseries ENTA DAKHLA\par}
+
+    \vspace{1.8cm}
+    {\color{titrecolor}\rule{\linewidth}{1.5pt}}\par
+    \vspace{0.8cm}
+
+    {\fontsize{30}{38}\selectfont\bfseries\color{titrecolor}
+    L'authentification\\à deux facteurs (2FA)\par}
+
+    \vspace{0.6cm}
+    {\Large\itshape\color{soustitre}
+    Principes, mécanismes et analyse comparative\par}
+
+    \vspace{0.8cm}
+    {\color{titrecolor}\rule{\linewidth}{1.5pt}}\par
+
     \vfill
-    {\large Réalisé par : Abdelhamid BOUARIF\par}
-    \vspace{0.3cm}
+
+    \begin{minipage}[t]{0.48\textwidth}
+        \raggedright
+        {\large\bfseries\color{titrecolor} Réalisé par :}\\[0.3cm]
+        {\large
+        Abdelhamid BOUARIF\\[0.15cm]
+        Ali MEDDAD\\[0.15cm]
+        WAlid Derrou\\[0.15cm]
+        Mehdi Ben Abdellah}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \raggedleft
+        {\large\bfseries\color{titrecolor} Encadré par :}\\[0.3cm]
+        {\large Pr. A. JIBOUNI}
+    \end{minipage}
+
+    \vfill
+
     {\large Année universitaire : 2026--2027\par}
-    \vfill
 \end{titlepage}
 
 \tableofcontents
