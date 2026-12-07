@@ -1,6 +1,8 @@
 \babel@toc {french}{}\relax 
 \beamer@sectionintoc {1}{Qu'est-ce que TOTP ?}{8}{0}{1}
-\beamer@sectionintoc {2}{Comment ça marche ?}{12}{0}{2}
-\beamer@sectionintoc {3}{Avantages et Limites}{19}{0}{3}
-\beamer@sectionintoc {4}{Conclusion}{20}{0}{4}
-\beamer@sectionintoc {5}{La biométrie}{23}{0}{5}
+\beamer@sectionintoc {2}{Comment ça marche ?}{9}{0}{2}
+\beamer@sectionintoc {3}{Avantages et Limites}{16}{0}{3}
+\beamer@sectionintoc {4}{Conclusion}{17}{0}{4}
+\beamer@sectionintoc {5}{La biométrie}{20}{0}{5}
+\beamer@sectionintoc {6}{Clés de sécurité et passkeys}{32}{0}{6}
+\beamer@sectionintoc {7}{Comparaison et conclusion}{38}{0}{7}
