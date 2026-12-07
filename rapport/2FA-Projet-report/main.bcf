@@ -2376,6 +2376,18 @@
   <bcf:section number="0">
     <bcf:citekey order="1" intorder="1">nist63b4</bcf:citekey>
     <bcf:citekey order="2" intorder="1">nist63b4</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">p4-yubico-fido2</bcf:citekey>
+    <bcf:citekey order="3" intorder="2">p4-duo</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">p4-yubico-dev</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">p4-duo</bcf:citekey>
+    <bcf:citekey order="5" intorder="2">p4-privacyguides</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">p4-yubikey</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">p4-yubico-fido2</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">p4-fido-index</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">p4-fido-state</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">p4-fido-index</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">p4-anssi</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">p4-privacyguides</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

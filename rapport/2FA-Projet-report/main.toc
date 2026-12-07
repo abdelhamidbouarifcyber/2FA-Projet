@@ -52,3 +52,15 @@
 \contentsline {section}{\numberline {3.7}Conclusion}{19}{section.3.7}%
 \contentsline {section}{Références}{20}{section*.2}%
 \contentsline {chapter}{\numberline {4}Clés de sécurité, comparaison et conclusion}{21}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Les clés de sécurité physiques}{21}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Définition}{21}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Le standard FIDO2}{21}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Fonctionnement}{22}{section.4.2}%
+\contentsline {paragraph}{Inscription.}{22}{section*.3}%
+\contentsline {paragraph}{Connexion.}{22}{section*.4}%
+\contentsline {section}{\numberline {4.3}Résistance au phishing}{22}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Exemple concret : la YubiKey 5 NFC}{23}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Les passkeys (clés d'accès)}{23}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Limites des clés physiques}{24}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Tableau comparatif des quatre méthodes}{24}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Conclusion}{25}{section.4.8}%
