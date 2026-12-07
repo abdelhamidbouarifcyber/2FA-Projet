@@ -1,6 +1,289 @@
-% Partie 4 : Clés de sécurité, comparaison et conclusion
-% Remplacer ce commentaire par le contenu de la Partie 4.
-\chapter{Clés de sécurité, comparaison et conclusion}
-\label{chap:cles-comparaison}
 
-\textit{Contenu à ajouter par le membre responsable de la Partie 4.}
+
+\chapter{Clés de sécurité, comparaison et conclusion}
+
+Les parties précédentes ont présenté trois méthodes d'authentification
+à deux facteurs : le code reçu par SMS, le code temporaire généré par une
+application (TOTP) et la biométrie. Ce chapitre présente la méthode
+considérée aujourd'hui comme la plus robuste : les clés de sécurité fondées
+sur le standard FIDO2, ainsi que leur évolution sans mot de passe, les
+\emph{passkeys}. Il se termine par une comparaison des quatre méthodes et
+par une conclusion générale.
+
+
+\section{Les clés de sécurité physiques}
+
+\subsection{Définition}
+
+Une clé de sécurité est un petit objet physique, qui se connecte en USB,
+en NFC ou en Bluetooth, et qui prouve que l'utilisateur possède quelque
+chose. Il s'agit donc du facteur \enquote{ce que j'ai}, au même titre que
+le téléphone pour le SMS, mais avec un niveau de sécurité bien plus élevé.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.75\textwidth]{images/yubikey-gamme.png}
+	\caption{Différents modèles de clés de sécurité YubiKey (USB-A, USB-C, Lightning)}
+	\label{fig:p4-gamme}
+\end{figure}
+
+\subsection{Le standard FIDO2}
+
+Les clés de sécurité modernes reposent sur le standard FIDO2, qui réunit
+deux normes fondées sur la cryptographie à clé publique
+\cite{p4-yubico-fido2,p4-duo}:
+
+\begin{itemize}
+	\item \textbf{WebAuthn} : l'interface web normalisée par le W3C. Elle est
+	intégrée aux navigateurs actuels comme Chrome, Firefox, Safari et
+	Edge, et permet à un site de demander une authentification.
+	\item \textbf{CTAP} (\emph{Client to Authenticator Protocol}) : le
+	protocole de la FIDO Alliance qui assure le dialogue entre le
+	navigateur et l'appareil d'authentification, par USB, NFC ou
+	Bluetooth Low Energy.
+\end{itemize}
+
+La figure~\ref{fig:p4-fido2} résume le rôle de ces deux briques.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		font=\small,
+		p4boite/.style={draw=titrecolor, thick, rounded corners,
+			fill=titrecolor!8, text width=3cm,
+			minimum height=1.2cm, align=center},
+		p4fleche/.style={{Latex}-{Latex}, thick, red!70!black}]
+		\node[p4boite] (site) {\textbf{Site web}\\\footnotesize(serveur)};
+		\node[p4boite, right=2.5cm of site] (nav)
+		{\textbf{Navigateur}\\\footnotesize(client)};
+		\node[p4boite, right=2.5cm of nav] (cle)
+		{\textbf{Clé de sécurité}\\\footnotesize(authentificateur)};
+		\draw[p4fleche] (site) -- node[above, black] {\textbf{WebAuthn}} (nav);
+		\draw[p4fleche] (nav) -- node[above, black] {\textbf{CTAP}}
+		node[below, black] {\scriptsize USB, NFC, BLE} (cle);
+	\end{tikzpicture}
+	\caption{Les deux briques du standard FIDO2}
+	\label{fig:p4-fido2}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Fonctionnement}
+
+L'utilisation d'une clé FIDO2 se déroule en deux étapes
+\cite{p4-yubico-dev}.
+
+\paragraph{Inscription.} La clé génère une paire de clés propre au site :
+la \textbf{clé publique} est envoyée au serveur, tandis que la
+\textbf{clé privée} reste enfermée dans la clé physique.
+
+\paragraph{Connexion.} Le site envoie un \emph{défi} (challenge) aléatoire.
+La clé le signe avec sa clé privée, puis le serveur vérifie la signature
+à l'aide de la clé publique enregistrée (figure~\ref{fig:p4-connexion}).
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		font=\small,
+		p4etape/.style={draw=titrecolor, thick, rounded corners,
+			fill=titrecolor!8, text width=3.3cm,
+			minimum height=1.3cm, align=center},
+		p4fl/.style={-{Latex}, thick}]
+		\node[p4etape] (d) {1. Le site envoie\\un \textbf{défi}};
+		\node[p4etape, right=0.9cm of d] (s) {2. La clé le \textbf{signe}\\\footnotesize(clé privée)};
+		\node[p4etape, right=0.9cm of s] (v) {3. Le site \textbf{vérifie}\\\footnotesize(clé publique)};
+		\draw[p4fl] (d) -- (s);
+		\draw[p4fl] (s) -- (v);
+	\end{tikzpicture}
+	\caption{Étapes d'une connexion avec une clé FIDO2}
+	\label{fig:p4-connexion}
+\end{figure}
+
+Résultat : la clé privée ne sort jamais de l'authentificateur, et aucune
+donnée réutilisable ne circule sur le réseau.
+
+% ---------------------------------------------------------------------
+\section{Résistance au phishing}
+
+La résistance au phishing est le principal avantage de FIDO2
+\cite{p4-duo,p4-privacyguides}.
+
+\begin{itemize}
+	\item Chaque identifiant est lié cryptographiquement au nom de domaine
+	du site. Il ne fonctionne donc pas sur un faux site et ne peut pas
+	être intercepté en chemin.
+	\item \textbf{Comparaison avec le TOTP} : un code TOTP peut être saisi
+	sur un faux site, puis réutilisé immédiatement par le pirate.
+	FIDO2, au contraire, intègre le nom d'origine (en général le
+	domaine) au moment de l'authentification.
+	\item Même en cas de fuite de la base de données du site, il n'y a rien
+	à voler : le serveur ne stocke que des clés publiques.
+\end{itemize}
+
+Les identifiants FIDO2/WebAuthn résistent ainsi au phishing, au rejeu et
+aux fuites côté serveur.
+
+\section{Exemple concret : la YubiKey 5 NFC}
+
+La YubiKey, fabriquée par la société Yubico, est l'une des clés de
+sécurité les plus répandues (figure~\ref{fig:p4-yubikey}). Le modèle
+YubiKey 5 NFC présente les caractéristiques suivantes \cite{p4-yubikey}:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{minipage}[c]{0.28\textwidth}
+		\centering
+		\includegraphics[height=5.5cm]{images/yubikey-5.png}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[c]{0.68\textwidth}
+		\begin{itemize}
+			\item \textbf{Prix} : 69,60\,€ TTC sur le site français de Yubico ;
+			\item \textbf{Protocoles} : FIDO2/WebAuthn, FIDO U2F, Yubico OTP,
+			OATH-TOTP, OATH-HOTP, carte à puce (PIV) et OpenPGP. Elle peut
+			donc aussi remplacer une application comme Google Authenticator ;
+			\item \textbf{Robustesse} : certifiée IP68 (eau et poussière),
+			résistante à l'écrasement, sans batterie ni pièce mobile ;
+			\item \textbf{Capacité} : 100 emplacements pour des passkeys FIDO2.
+		\end{itemize}
+	\end{minipage}
+	\caption{La YubiKey 5 NFC et ses caractéristiques}
+	\label{fig:p4-yubikey}
+\end{figure}
+
+
+\section{Les passkeys (clés d'accès)}
+
+Les passkeys sont des identifiants FIDO2 qui remplacent complètement le
+mot de passe. Elles peuvent être stockées dans le téléphone ou
+l'ordinateur, déverrouillées par Face ID ou une empreinte digitale, et
+synchronisées via iCloud ou Google. Elles peuvent aussi rester sur une clé
+physique. FIDO2 accepte en effet les authentificateurs intégrés (comme
+Face ID), les passkeys synchronisées et les clés matérielles externes
+\cite{p4-yubico-fido2}.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\textwidth]{images/passkey-faceid.png}
+	\caption{Connexion par passkey déverrouillée avec Face ID}
+	\label{fig:p4-passkey}
+\end{figure}
+
+La biométrie ne sert ici qu'à déverrouiller la clé privée, localement, sur
+l'appareil : elle n'est jamais transmise au site. Cela fait le lien avec
+le chapitre consacré à la biométrie.
+
+\subsection*{Chiffres récents}
+
+\begin{itemize}
+	\item La FIDO Alliance estime à \textbf{7 milliards} le nombre de
+	passkeys utilisées dans le monde en octobre 2026, contre
+	5 milliards en mai 2026 \cite{p4-fido-index}.
+	\item \textbf{90\,\%} des consommateurs connaissent les passkeys et
+	\textbf{75\,\%} en ont activé sur au moins une partie de leurs
+	comptes \cite{p4-fido-state}.
+	\item Selon le Passkey Index 2026, \textbf{plus d'un tiers} des
+	connexions réussies se font désormais avec une passkey
+	\cite{p4-fido-index}.
+\end{itemize}
+
+
+\section{Limites des clés physiques}
+
+\begin{minipage}[c]{0.56\textwidth}
+	\begin{itemize}
+		\item \textbf{Coût} : environ 25 à 70\,€ par clé, et il en faut deux
+		(une principale et une de secours) ;
+		\item \textbf{Perte ou oubli} : une procédure de récupération est
+		nécessaire ;
+		\item \textbf{Compatibilité} : tous les sites ne les acceptent pas
+		encore ;
+		\item \textbf{Récupération du compte} : FIDO2 ne corrige pas un
+		processus de récupération faible.
+	\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.4\textwidth}
+	\centering
+	\includegraphics[width=\linewidth]{images/partie4/limites-icones.png}
+\end{minipage}
+
+\vspace{0.8em}
+\begin{tcolorbox}[colback=red!5, colframe=red!60!black,
+	title=\textbf{Point de vigilance}]
+	Si l'on peut contourner la clé grâce à un simple SMS de récupération, la
+	protection apportée par FIDO2 est perdue.
+\end{tcolorbox}
+
+
+\section{Tableau comparatif des quatre méthodes}
+
+Le tableau~\ref{tab:p4-comparaison} compare les quatre méthodes étudiées
+dans ce rapport.
+
+
+\makeatletter
+\par\medskip\noindent
+\begin{minipage}{\textwidth}
+	\def\@captype{table}
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.35}
+	\begin{tabularx}{\textwidth}{>{\bfseries\raggedright}p{2.3cm}
+			>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X
+			>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+		\toprule
+		Critère & \textbf{SMS} & \textbf{TOTP} & \textbf{Biométrie}
+		& \textbf{Clé FIDO2 / Passkey} \\
+		\midrule
+		Sécurité & \textcolor{red!70!black}{Faible}
+		& \textcolor{orange!90!black}{Moyenne}
+		& \textcolor{orange!90!black}{Moyenne à bonne (en local)}
+		& \textcolor{green!50!black}{\textbf{Très élevée}} \\
+		Résiste au phishing & \textcolor{red!70!black}{Non}
+		& \textcolor{red!70!black}{Non}
+		& \textcolor{orange!90!black}{Dépend de l'usage}
+		& \textcolor{green!50!black}{\textbf{Oui} (liée au domaine)} \\
+		Prix & Gratuit (téléphone) & Gratuit (application)
+		& Inclus dans le téléphone & 25 à 70\,€ la clé ; passkeys gratuites \\
+		Facilité & Très facile & Facile (scan QR, code toutes les 30\,s)
+		& Très facile & Très facile (toucher la clé) \\
+		Risques principaux & SIM swapping, interception SS7, phishing en temps réel
+		& Vol de la clé secrète, phishing, perte du téléphone
+		& Faux positifs, données sensibles, empreinte impossible à changer
+		& Perte de la clé, coût, compatibilité \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Comparaison des quatre méthodes d'authentification à deux facteurs}
+	\label{tab:p4-comparaison}
+\end{minipage}
+\makeatother
+\par\medskip
+
+Les faiblesses du SMS sont bien documentées : SIM swapping, interception
+via les failles du protocole SS7 et phishing en temps réel. L'ANSSI
+recommande d'ailleurs fortement l'authentification multifacteur, mais
+déconseille l'utilisation du SMS pour recevoir un facteur
+d'authentification \cite{p4-anssi}.
+
+Du plus faible au plus fort, le classement global est le suivant : SMS,
+codes par e-mail, notifications push, TOTP, Yubico OTP, puis FIDO
+\cite{p4-privacyguides}.
+
+
+\section{Conclusion}
+
+\begin{itemize}
+	\item Le mot de passe seul ne suffit plus, et toute authentification à
+	deux facteurs vaut mieux que rien.
+	\item Toutes les méthodes ne se valent pas :
+	\textbf{SMS $<$ TOTP $<$ FIDO2 / passkeys}.
+	\item La tendance est au \emph{sans mot de passe} : les passkeys
+	combinent la possession (l'appareil ou la clé) et la biométrie ou
+	un code PIN, et elles résistent au phishing.
+\end{itemize}
+
+\begin{tcolorbox}[colback=titrecolor!6, colframe=titrecolor,
+	title=\textbf{Recommandation pratique}]
+	Activer les passkeys ou une clé FIDO2 lorsque le site le permet, sinon
+	le TOTP, et ne garder le SMS qu'en dernier recours.
+\end{tcolorbox}
