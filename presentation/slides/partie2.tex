@@ -5,7 +5,7 @@
 		\column{0.58\textwidth}
 		\begin{block}{Définition}
 			\textbf{TOTP} = \textbf{Time-based One-Time Password} \\
-			Un mot de passe à usage unique, à \textbf{6 chiffres}, qui change toutes les \textbf{30 secondes}.
+			Un code à \textbf{6 chiffres} qui change toutes les \textbf{30 secondes} (norme RFC 6238, basée sur HOTP).
 		\end{block}
 		\begin{exampleblock}{Applications}
 			Google Authenticator, Microsoft Authenticator, Authy
@@ -19,18 +19,9 @@
 	\end{columns}
 \end{frame}
 
-\begin{frame}{Origine et principe}
-	\begin{itemize}
-		\item<1-> Défini par la norme \textbf{RFC 6238} (2011)
-		\item<2-> C'est une extension du \textbf{HOTP} (RFC 4226), basé sur un compteur
-		\item<3-> Dans TOTP, le compteur est remplacé par le \textbf{temps}
-		\item<4-> Deuxième facteur : \textbf{ce que je possède} (mon téléphone)
-	\end{itemize}
-\end{frame}
-
 \section{Comment ça marche ?}
 
-\begin{frame}{Comment ça marche ?}
+\begin{frame}{Inscription et connexion}
 	\begin{columns}
 		\column{0.48\textwidth}
 		\textbf{1. Inscription :}
@@ -43,40 +34,29 @@
 		\column{0.48\textwidth}
 		\textbf{2. Connexion :}
 		\begin{itemize}
-			\item<4-> Tu ouvres l'application
-			\item<5-> Elle affiche un code : \textbf{482 910}
-			\item<6-> Tu le tapes avant 30s
-			\item<7-> Le serveur recalcule et compare
+			\item<4-> L'application affiche un code : \textbf{482 910}
+			\item<5-> Tu le tapes avant 30s
+			\item<6-> Le serveur recalcule et compare
 		\end{itemize}
 	\end{columns}
 \end{frame}
 
-\begin{frame}{La formule de TOTP}
+\begin{frame}{Formule et calcul du code}
 	\[
 	T = \left\lfloor \frac{t - T_0}{30} \right\rfloor
 	\qquad
 	\text{TOTP} = \text{HOTP}(K, T)
 	\]
-	\begin{block}{Explication}
-		\begin{itemize}
-			\item $K$ : la clé secrète partagée
-			\item $t$ : l'heure actuelle (en secondes)
-			\item $T_0 = 0$ : le point de départ
-			\item $30$ : la durée de vie du code en secondes
-			\item $T$ : le compteur qui change toutes les 30s
-		\end{itemize}
-	\end{block}
-\end{frame}
-
-\begin{frame}{Comment le code est calculé}
+	\begin{itemize}
+		\item $K$ : clé secrète partagée \quad $t$ : heure actuelle \quad $T_0 = 0$ : point de départ
+	\end{itemize}
 	\begin{enumerate}
-		\item<1-> Calcul du compteur $T$ à partir de l'heure
-		\item<2-> Calcul de $\text{HMAC-SHA1}(K, T)$ : résultat de 20 octets
-		\item<3-> \textbf{Troncature} : extraction de 4 octets du résultat
-		\item<4-> Réduction modulo $10^6$ : on garde \textbf{6 chiffres}
+		\item<1-> Calcul du compteur $T$ (change toutes les 30 s)
+		\item<2-> Calcul de $\text{HMAC-SHA1}(K, T)$, puis troncature
+		\item<3-> Réduction modulo $10^6$ : on garde \textbf{6 chiffres}
 	\end{enumerate}
-	\begin{alertblock}<5->{Important}
-		Téléphone et serveur calculent le code \textbf{chacun de leur côté} : pas besoin d'internet sur le téléphone.
+	\begin{alertblock}<4->{Important}
+		Téléphone et serveur calculent le code \textbf{chacun de leur côté} : pas besoin d'internet.
 	\end{alertblock}
 \end{frame}
 
@@ -90,7 +70,6 @@
 				\item Gratuit et simple
 				\item Fonctionne sans internet
 				\item Pas de SIM Swapping
-				\item Standard ouvert et répandu
 			\end{itemize}
 		\end{exampleblock}
 		
@@ -106,22 +85,13 @@
 	\end{columns}
 \end{frame}
 
-\begin{frame}{Bonnes pratiques}
-	\begin{itemize}
-		\item<1-> Garder les \textbf{codes de secours} en lieu sûr
-		\item<2-> Ne \textbf{jamais} partager un code TOTP
-		\item<3-> Vérifier l'adresse du site avant de saisir le code
-		\item<4-> Côté serveur : limiter les tentatives et refuser un code déjà utilisé
-	\end{itemize}
-\end{frame}
-
 \section{Conclusion}
 
 \begin{frame}{Conclusion}
 	\begin{itemize}
-		\item<1-> TOTP est plus sûr que le mot de passe seul
-		\item<2-> Plus sûr que le SMS
-		\item<3-> C'est la solution utilisée par Google, Facebook, GitHub
+		\item<1-> TOTP est plus sûr que le mot de passe seul et que le SMS
+		\item<2-> Utilisé par Google, Facebook, GitHub
+		\item<3-> Bonnes pratiques : garder les codes de secours et ne jamais partager un code
 	\end{itemize}
 	\begin{center}
 		\textbf{Merci pour votre attention ! \\ Des questions ?}
