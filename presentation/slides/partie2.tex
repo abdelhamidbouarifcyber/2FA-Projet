@@ -1,25 +1,31 @@
 \section{Qu'est-ce que TOTP ?}
 
 \begin{frame}{Qu'est-ce que TOTP ?}
-	\begin{figure}
-		\centering
-		\includegraphics[width=0.5\linewidth]{images/0_jOV004Lr9qZ8Qe5Z}
-	\end{figure}
+	\begin{columns}
+		\column{0.58\textwidth}
+		\begin{block}{Définition}
+			\textbf{TOTP} = \textbf{Time-based One-Time Password} \\
+			Un mot de passe à usage unique, à \textbf{6 chiffres}, qui change toutes les \textbf{30 secondes}.
+		\end{block}
+		\begin{exampleblock}{Applications}
+			Google Authenticator, Microsoft Authenticator, Authy
+		\end{exampleblock}
+		\begin{alertblock}{Attention}
+			Le code ne dure que 30 secondes, après il devient inutile.
+		\end{alertblock}
+		
+		\column{0.38\textwidth}
+		\includegraphics[width=\linewidth,height=5.5cm,keepaspectratio]{images/0_jOV004Lr9qZ8Qe5Z}
+	\end{columns}
 \end{frame}
 
-\begin{frame}{Qu'est-ce que TOTP ?}
-	\begin{block}{Définition}
-		\textbf{TOTP} = \textbf{Time-based One-Time Password} \\
-		Un code à 6 chiffres qui change toutes les \textbf{30 secondes}.
-	\end{block}
-	\pause
-	\begin{exampleblock}{Exemple}
-		Google Authenticator, Microsoft Authenticator
-	\end{exampleblock}
-	\pause
-	\begin{alertblock}{Attention}
-		Le code ne dure que 30 secondes, après il devient inutile.
-	\end{alertblock}
+\begin{frame}{Origine et principe}
+	\begin{itemize}
+		\item<1-> Défini par la norme \textbf{RFC 6238} (2011)
+		\item<2-> C'est une extension du \textbf{HOTP} (RFC 4226), basé sur un compteur
+		\item<3-> Dans TOTP, le compteur est remplacé par le \textbf{temps}
+		\item<4-> Deuxième facteur : \textbf{ce que je possède} (mon téléphone)
+	\end{itemize}
 \end{frame}
 
 \section{Comment ça marche ?}
@@ -40,6 +46,7 @@
 			\item<4-> Tu ouvres l'application
 			\item<5-> Elle affiche un code : \textbf{482 910}
 			\item<6-> Tu le tapes avant 30s
+			\item<7-> Le serveur recalcule et compare
 		\end{itemize}
 	\end{columns}
 \end{frame}
@@ -53,11 +60,24 @@
 	\begin{block}{Explication}
 		\begin{itemize}
 			\item $K$ : la clé secrète partagée
+			\item $t$ : l'heure actuelle (en secondes)
 			\item $T_0 = 0$ : le point de départ
 			\item $30$ : la durée de vie du code en secondes
 			\item $T$ : le compteur qui change toutes les 30s
 		\end{itemize}
 	\end{block}
+\end{frame}
+
+\begin{frame}{Comment le code est calculé}
+	\begin{enumerate}
+		\item<1-> Calcul du compteur $T$ à partir de l'heure
+		\item<2-> Calcul de $\text{HMAC-SHA1}(K, T)$ : résultat de 20 octets
+		\item<3-> \textbf{Troncature} : extraction de 4 octets du résultat
+		\item<4-> Réduction modulo $10^6$ : on garde \textbf{6 chiffres}
+	\end{enumerate}
+	\begin{alertblock}<5->{Important}
+		Téléphone et serveur calculent le code \textbf{chacun de leur côté} : pas besoin d'internet sur le téléphone.
+	\end{alertblock}
 \end{frame}
 
 \section{Avantages et Limites}
@@ -70,6 +90,7 @@
 				\item Gratuit et simple
 				\item Fonctionne sans internet
 				\item Pas de SIM Swapping
+				\item Standard ouvert et répandu
 			\end{itemize}
 		\end{exampleblock}
 		
@@ -79,9 +100,19 @@
 				\item Téléphone perdu = bloqué
 				\item Heure non synchronisée = erreur
 				\item Clé secrète volée = danger
+				\item Phishing en temps réel possible
 			\end{itemize}
 		\end{alertblock}
 	\end{columns}
+\end{frame}
+
+\begin{frame}{Bonnes pratiques}
+	\begin{itemize}
+		\item<1-> Garder les \textbf{codes de secours} en lieu sûr
+		\item<2-> Ne \textbf{jamais} partager un code TOTP
+		\item<3-> Vérifier l'adresse du site avant de saisir le code
+		\item<4-> Côté serveur : limiter les tentatives et refuser un code déjà utilisé
+	\end{itemize}
 \end{frame}
 
 \section{Conclusion}
@@ -92,7 +123,6 @@
 		\item<2-> Plus sûr que le SMS
 		\item<3-> C'est la solution utilisée par Google, Facebook, GitHub
 	\end{itemize}
-	\pause
 	\begin{center}
 		\textbf{Merci pour votre attention ! \\ Des questions ?}
 	\end{center}
