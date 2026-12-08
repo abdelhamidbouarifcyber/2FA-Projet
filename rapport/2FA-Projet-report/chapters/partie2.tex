@@ -3,11 +3,11 @@
 	\begin{figure}[htbp]
 		\centering
 		\IfFileExists{images/#2.png}{\includegraphics[width=#1\linewidth]{images/#2.png}}{%
-		\IfFileExists{images/#2.jpg}{\includegraphics[width=#1\linewidth]{images/#2.jpg}}{%
-		\IfFileExists{images/#2.jpeg}{\includegraphics[width=#1\linewidth]{images/#2.jpeg}}{%
-		\fbox{\parbox[c][5cm][c]{#1\linewidth}{\centering IMAGE MANQUANTE\\ \texttt{images/#2}}}}}}
+			\IfFileExists{images/#2.jpg}{\includegraphics[width=#1\linewidth]{images/#2.jpg}}{%
+				\IfFileExists{images/#2.jpeg}{\includegraphics[width=#1\linewidth]{images/#2.jpeg}}{%
+					\fbox{\parbox[c][5cm][c]{#1\linewidth}{\centering IMAGE MANQUANTE\\ \texttt{images/#2}}}}}}
 		\caption{#3}\label{fig:#2}
-	\end{figure}}
+\end{figure}}
 
 \section{Introduction}
 Le mot de passe seul ne suffit plus à protéger un compte : il peut être deviné, volé lors d'une fuite de données, ou récupéré par hameçonnage (\emph{phishing}). L'\textbf{authentification à deux facteurs} (2FA) ajoute donc un second élément de preuve, en plus de ce que l'utilisateur \textit{connaît} (son mot de passe).
@@ -42,9 +42,9 @@ Le fonctionnement se déroule en deux phases : l'\emph{inscription} (une seule f
 Le QR Code contient en réalité une adresse de ce type (la clé est encodée en Base32) :
 
 \begin{verbatim}
-otpauth://totp/MonService:ali@example.com
-   ?secret=JBSWY3DPEHPK3PXP&issuer=MonService
-   &algorithm=SHA1&digits=6&period=30
+	otpauth://totp/MonService:ali@example.com
+	?secret=JBSWY3DPEHPK3PXP&issuer=MonService
+	&algorithm=SHA1&digits=6&period=30
 \end{verbatim}
 
 Voir la figure \ref{fig:image2}.
@@ -91,9 +91,9 @@ avec $d = 6$ le nombre de chiffres du code.
 \subsubsection{Exemple numérique}
 La RFC 6238 fournit un vecteur de test : avec la clé ASCII \texttt{12345678901234567890}, l'algorithme SHA-1 et 8 chiffres, à $t = 59$ secondes :
 \[
-	T = \left\lfloor \frac{59 - 0}{30} \right\rfloor = 1
-	\quad\Longrightarrow\quad
-	\mathrm{TOTP} = 94287082 .
+T = \left\lfloor \frac{59 - 0}{30} \right\rfloor = 1
+\quad\Longrightarrow\quad
+\mathrm{TOTP} = 94287082 .
 \]
 Les 6 derniers chiffres donnent le code à 6 chiffres : \textbf{287082}.
 
@@ -106,18 +106,18 @@ Les horloges du téléphone et du serveur ne sont jamais parfaitement synchronis
 Implémentation conforme à la RFC 6238, avec la bibliothèque standard uniquement :
 
 \begin{verbatim}
-import hmac, hashlib, struct, time, base64
-
-def totp(secret_base32, digits=6, period=30):
-    key = base64.b32decode(secret_base32, casefold=True)
-    counter = int(time.time() // period)
-    msg = struct.pack(">Q", counter)
-    h = hmac.new(key, msg, hashlib.sha1).digest()
-    offset = h[-1] & 0x0F
-    code = struct.unpack(">I", h[offset:offset+4])[0] & 0x7FFFFFFF
-    return str(code % (10 ** digits)).zfill(digits)
-
-print(totp("JBSWY3DPEHPK3PXP"))
+	import hmac, hashlib, struct, time, base64
+	
+	def totp(secret_base32, digits=6, period=30):
+	key = base64.b32decode(secret_base32, casefold=True)
+	counter = int(time.time() // period)
+	msg = struct.pack(">Q", counter)
+	h = hmac.new(key, msg, hashlib.sha1).digest()
+	offset = h[-1] & 0x0F
+	code = struct.unpack(">I", h[offset:offset+4])[0] & 0x7FFFFFFF
+	return str(code % (10 ** digits)).zfill(digits)
+	
+	print(totp("JBSWY3DPEHPK3PXP"))
 \end{verbatim}
 
 Voir la figure \ref{fig:image4}.
