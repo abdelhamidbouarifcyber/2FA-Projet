@@ -1,126 +1,101 @@
-
 \section{La biométrie}
 
 \begin{frame}{Qu'est-ce que la biométrie ?}
-  \begin{block}{Définition}
-    La biométrie permet de reconnaître une personne grâce à une
-    caractéristique \textbf{physique} ou \textbf{comportementale}
-    qui lui est propre.
-  \end{block}
-  \begin{center}
-    \includegraphics[width=0.75\textwidth]{images/photo1}
-  \end{center}
-  C'est le facteur \og \textbf{ce que je suis} \fg{} de la 2FA.
+	\begin{block}{Définition}
+		La biométrie permet de reconnaître une personne grâce à une
+		caractéristique physique ou comportementale qui lui est propre.
+	\end{block}
+	\includegraphics[width=0.75\textwidth]{images/photo2}
+	
+	C'est le facteur « ce que je suis » de la 2FA.
 \end{frame}
-
 
 \begin{frame}{Les types de biométrie}
-  \begin{columns}[c]
-    \begin{column}{0.38\textwidth}
-      \textbf{Physique}
-      \begin{itemize}
-        \item Empreinte digitale
-        \item Reconnaissance faciale
-        \item Iris de l'\oe il
-      \end{itemize}
-      \vspace{0.3cm}
-      \textbf{Comportementale}
-      \begin{itemize}
-        \item Voix
-        \item Frappe au clavier
-        \item Signature
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.6\textwidth}
-      \includegraphics[width=\textwidth]{images/photo2}
-    \end{column}
-  \end{columns}
+	\begin{columns}
+		\column{0.38\textwidth}
+		Physique
+		\begin{itemize}
+			\item Empreinte digitale
+			\item Reconnaissance faciale
+			\item Iris de l'œil
+		\end{itemize}
+		Comportementale
+		\begin{itemize}
+			\item Voix
+			\item Frappe au clavier
+			\item Signature
+		\end{itemize}
+		\column{0.6\textwidth}
+		\includegraphics[width=\textwidth]{images/photo3}
+	\end{columns}
 \end{frame}
-
 
 \begin{frame}{Comment ça marche ?}
-  \begin{enumerate}
-    \item<1-> \textbf{Enrôlement} : le capteur lit le doigt ou le visage et
-          crée un \textbf{gabarit} (un modèle mathématique, pas une photo).
-    \item<2-> Le gabarit est stocké dans une \textbf{puce sécurisée}
-          du téléphone.
-    \item<3-> \textbf{Vérification} : à chaque connexion, nouvelle lecture et
-          comparaison avec le gabarit $\Rightarrow$ un \textbf{score}.
-  \end{enumerate}
-  \only<4>{%
-    \begin{center}
-      \includegraphics[width=0.85\textwidth]{images/photo3}
-    \end{center}}
+	\begin{enumerate}
+		\item Enrôlement : le capteur lit le doigt ou le visage et
+		crée un gabarit (un modèle mathématique, pas une photo).
+		\pause
+		\item Le gabarit est stocké dans une puce sécurisée du téléphone.
+		\pause
+		\item Vérification : à chaque connexion, nouvelle lecture et
+		comparaison avec le gabarit, ce qui donne un score.
+	\end{enumerate}
+	\pause
+	\includegraphics[width=0.7\textwidth]{images/photo1}
 \end{frame}
-
 
 \begin{frame}{Mesurer la fiabilité : FAR et FRR}
-  \begin{columns}[c]
-    \begin{column}{0.5\textwidth}
-      \small
-      \begin{tabular}{l p{3.2cm}}
-        \hline
-        \textbf{Taux} & \textbf{Signification} \\
-        \hline
-        FAR & Un imposteur est accepté (problème de \textbf{sécurité}) \\
-        FRR & Le vrai utilisateur est refusé (problème de \textbf{confort}) \\
-        \hline
-      \end{tabular}
-      \vspace{0.3cm}
-      \begin{alertblock}{Compromis}
-        Seuil strict : FAR baisse, FRR monte.\\
-        Seuil souple : c'est l'inverse.
-      \end{alertblock}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \includegraphics[width=\textwidth]{images/photo5}
-    \end{column}
-  \end{columns}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{block}{FAR}
+			Un imposteur est accepté : problème de sécurité.
+		\end{block}
+		\begin{block}{FRR}
+			Le vrai utilisateur est refusé : problème de confort.
+		\end{block}
+		\begin{alertblock}{Compromis}
+			Seuil strict : FAR baisse, FRR monte.
+			Seuil souple : c'est l'inverse.
+		\end{alertblock}
+		\column{0.48\textwidth}
+		\includegraphics[width=\textwidth]{images/photo5}
+	\end{columns}
 \end{frame}
-
 
 \begin{frame}{Avantages et limites}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Avantages}
-        \begin{itemize}
-          \item<1-> Rapide et très pratique
-          \item<2-> Rien à retenir, rien à perdre
-          \item<3-> Difficile à prêter ou à partager
-        \end{itemize}
-      \end{block}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{alertblock}{Limites}
-        \begin{itemize}
-          \item<1-> \textbf{Non révocable} : on ne peut pas changer
-                son empreinte si elle est volée
-          \item<2-> Usurpation possible (faux doigt, photo, \textit{deepfake})
-          \item<3-> Donnée \textbf{sensible} (vie privée, loi 09-08 au Maroc)
-        \end{itemize}
-      \end{alertblock}
-    \end{column}
-  \end{columns}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{block}{Avantages}
+			\begin{itemize}
+				\item<1-> Rapide et très pratique
+				\item<2-> Rien à retenir, rien à perdre
+				\item<3-> Difficile à prêter ou à partager
+			\end{itemize}
+		\end{block}
+		\column{0.48\textwidth}
+		\begin{alertblock}{Limites}
+			\begin{itemize}
+				\item<1-> Non révocable : on ne peut pas changer
+				son empreinte si elle est volée
+				\item<2-> Usurpation possible (faux doigt, photo, deepfake)
+				\item<3-> Donnée sensible (vie privée, loi 09-08 au Maroc)
+			\end{itemize}
+		\end{alertblock}
+	\end{columns}
 \end{frame}
-
 
 \begin{frame}{Exemples d'utilisation}
-  \begin{columns}[c]
-    \begin{column}{0.5\textwidth}
-      \begin{itemize}
-        \item \textbf{Touch ID / capteur d'empreinte} : déverrouiller
-              le téléphone, payer.
-        \item \textbf{Face ID / Windows Hello} : reconnaissance du visage.
-        \item \textbf{Passkeys} : la biométrie déverrouille une clé
-              cryptographique pour se connecter aux sites.
-        \item \textbf{Applications bancaires} : valider un virement.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \includegraphics[width=\textwidth]{images/photo4}
-    \end{column}
-  \end{columns}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{itemize}
+			\item Touch ID / capteur d'empreinte : déverrouiller
+			le téléphone, payer.
+			\item Face ID / Windows Hello : reconnaissance du visage.
+			\item Passkeys : la biométrie déverrouille une clé
+			cryptographique pour se connecter aux sites.
+			\item Applications bancaires : valider un virement.
+		\end{itemize}
+		\column{0.48\textwidth}
+		\includegraphics[width=\textwidth]{images/photo4}
+	\end{columns}
 \end{frame}
-
-
-
