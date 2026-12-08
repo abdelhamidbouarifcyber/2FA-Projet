@@ -31,55 +31,67 @@
 
 \begin{document}
 
+
 \begin{titlepage}
-    \centering
-
-    
-    \IfFileExists{images/logo.png}{%
-        \includegraphics[height=3.2cm]{images/logo.png}%
-    }{%
-        \fbox{\parbox[c][3cm][c]{5cm}{\centering LOGO ENTA}}%
-    }\par
-
-    \vspace{0.5cm}
-    {\Large\bfseries ENTA DAKHLA\par}
-
-    \vspace{1.8cm}
-    {\color{titrecolor}\rule{\linewidth}{1.5pt}}\par
-    \vspace{0.8cm}
-
-    {\fontsize{30}{38}\selectfont\bfseries\color{titrecolor}
-    L'authentification\\à deux facteurs (2FA)\par}
-
-    \vspace{0.6cm}
-    {\Large\itshape\color{soustitre}
-    Principes, mécanismes et analyse comparative\par}
-
-    \vspace{0.8cm}
-    {\color{titrecolor}\rule{\linewidth}{1.5pt}}\par
-
-    \vfill
-
-    \begin{minipage}[t]{0.48\textwidth}
-        \raggedright
-        {\large\bfseries\color{titrecolor} Réalisé par :}\\[0.3cm]
-        {\large
-        Abdelhamid BOUARIF\\[0.15cm]
-        Ali MEDDAD\\[0.15cm]
-        WAlid Derrou\\[0.15cm]
-        Mehdi Ben Abdellah}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.42\textwidth}
-        \raggedleft
-        {\large\bfseries\color{titrecolor} Encadré par :}\\[0.3cm]
-        {\large Pr. A. JIBOUNI}
-    \end{minipage}
-
-    \vfill
-
-    {\large Année universitaire : 2026--2027\par}
+	
+	\begin{center}
+		
+		\includegraphics[height=3cm]{images/logo.png}
+		
+		\vspace{0.5cm}
+		
+		{\Large \textbf{M115 :  \textit{OUTILS NUMERIQUES, 
+				PROGRAMMATION COLLABORATIVE ET 
+				CULTURE DIGITALE}}}
+		
+		\vspace{1.5cm}
+		
+		\textcolor{titrecolor}{\rule{\linewidth}{1.5pt}}
+		
+		\vspace{0.8cm}
+		
+		{\Huge \textbf{\textcolor{titrecolor}{
+					L'authentification\\
+					à deux facteurs (2FA)
+		}}}
+		
+		\vspace{0.5cm}
+		
+		{\Large \textit{\textcolor{soustitre}{
+					Principes, mécanismes et analyse comparative
+		}}}
+		
+		\vspace{0.8cm}
+		
+		\textcolor{titrecolor}{\rule{\linewidth}{1.5pt}}
+		
+		\vspace{1.5cm}
+		
+		\textbf{\Large Réalisé par :}
+		
+		\vspace{0.3cm}
+		
+		Abdelhamid BOUARIF\\
+		Ali MEDDAD\\
+		Walid Derrou\\
+		Mehdi Ben Abdellah
+		
+		\vspace{0.8cm}
+		
+		\textbf{\Large Encadré par :}
+		
+		\vspace{0.3cm}
+		
+		Pr. A. JIBOUNI
+		
+		\vfill
+		
+		{\large Année universitaire : 2026--2027}
+		
+	\end{center}
+	
 \end{titlepage}
+
 
 \tableofcontents
 \clearpage
@@ -90,5 +102,52 @@
 \input{chapters/partie4}
 
 \printbibliography
-
+\section*{Références}
+\addcontentsline{toc}{section}{Références}
+\begin{itemize}
+	\item NIST (2025).
+	\textit{Digital Identity Guidelines: Authentication and Authenticator Management (SP 800-63B-4)}.
+	\url{https://doi.org/10.6028/NIST.SP.800-63B-4}
+	
+	\item ANSSI (2021).
+	\textit{Recommandations relatives à l'authentification multifacteur et aux mots de passe}.
+	\url{https://cyber.gouv.fr/}
+	
+	\item M'Raihi, D., et al. (2011).
+	\textit{TOTP: Time-Based One-Time Password Algorithm}.
+	RFC 6238.
+	\url{https://datatracker.ietf.org/doc/html/rfc6238}
+	
+	\item M'Raihi, D., et al. (2005).
+	\textit{HOTP: An HMAC-Based One-Time Password Algorithm}.
+	RFC 4226.
+	\url{https://datatracker.ietf.org/doc/html/rfc4226}
+	
+	\item W3C (2026).
+	\textit{Web Authentication: An API for accessing Public Key Credentials -- Level 3}.
+	\url{https://www.w3.org/TR/webauthn-3/}
+	
+	\item FIDO Alliance.
+	\textit{FIDO2: WebAuthn and CTAP Specifications}.
+	\url{https://fidoalliance.org/specifications-overview/}
+	
+	\item CNIL (2025).
+	\textit{Recommandation relative à l'authentification multifacteur}.
+	\url{https://www.cnil.fr/fr/recommandation-mfa}
+	
+	\item CNIL.
+	\textit{La biométrie : définition, fonctionnement et réglementation}.
+	\url{https://www.cnil.fr/fr/biometrie}
+	
+	\item ISO/IEC 19795-1.
+	\textit{Biometric performance testing and reporting -- Part 1: Principles and framework}.
+	
+	\item ISO/IEC 30107-3.
+	\textit{Biometric presentation attack detection -- Part 3: Testing and reporting}.
+	
+	\item Royaume du Maroc.
+	\textit{Loi n° 09-08 relative à la protection des données personnelles}.
+	CNDP.
+	\url{https://www.cndp.ma/}
+\end{itemize}
 \end{document}

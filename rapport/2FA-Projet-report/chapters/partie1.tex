@@ -102,25 +102,7 @@ du mot de passe.
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[
-        node distance=8mm and 10mm,
-        box/.style={draw, rounded corners, thick, align=center,
-                    minimum width=30mm, minimum height=10mm},
-        arrow/.style={-{Stealth}, thick}
-    ]
-        \node[box] (user) {Utilisateur};
-        \node[box, right=of user] (pass) {Mot de passe};
-        \node[box, right=of pass] (phone) {Deuxième facteur\\(téléphone)};
-        \node[box, below=of phone] (check) {Vérification};
-        \node[box, below left=of check] (yes) {Accès autorisé};
-        \node[box, below right=of check] (no) {Accès refusé};
-
-        \draw[arrow] (user) -- (pass);
-        \draw[arrow] (pass) -- (phone);
-        \draw[arrow] (phone) -- (check);
-        \draw[arrow] (check) -- (yes);
-        \draw[arrow] (check) -- (no);
-    \end{tikzpicture}
+    \includegraphics[width=0.55\textwidth]{images/etape.png}
     \caption{Principe général de l'authentification à deux facteurs}
     \label{fig:principe-2fa}
 \end{figure}
@@ -155,23 +137,7 @@ Le fonctionnement se déroule généralement en six étapes :
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[
-        node distance=12mm and 20mm,
-        box/.style={draw, rounded corners, thick, align=center,
-                    minimum width=32mm, minimum height=11mm},
-        arrow/.style={-{Stealth}, thick}
-    ]
-        \node[box] (user) {Utilisateur};
-        \node[box, right=of user] (server) {Serveur};
-        \node[box, below=of server] (phone) {Téléphone};
-
-        \draw[arrow] (user) -- node[above, font=\scriptsize] {Identifiants} (server);
-        \draw[arrow] (server) -- node[right, font=\scriptsize] {Envoi du code} (phone);
-        \draw[arrow] (phone.west) -- ++(-18mm,0) |- 
-            node[left, font=\scriptsize] {SMS OTP} (user.south);
-        \draw[arrow] (user.east) -- ++(8mm,0) |- 
-            node[below, font=\scriptsize] {Saisie du code} (server.south west);
-    \end{tikzpicture}
+    \includegraphics[width=0.55\textwidth]{images/figure2.png}
     \caption{Fonctionnement de l'authentification par SMS OTP}
     \label{fig:sms-otp}
 \end{figure}

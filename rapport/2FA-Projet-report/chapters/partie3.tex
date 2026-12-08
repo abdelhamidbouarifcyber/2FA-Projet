@@ -1,15 +1,7 @@
-% !TeX root = ../main.tex
-% =====================================================================
-%  Partie 3 : Authentification biométrique
-%  Fichier : rapport/2FA-Projet-report/chapters/partie3.tex
-% =====================================================================
 
 \chapter{Authentification biométrique}
 \label{chap:biometrie}
 
-% ---------------------------------------------------------------------
-% SECTION 1 : Introduction
-% ---------------------------------------------------------------------
 \section{Introduction}
 
 Les deux premiers facteurs d'authentification reposent sur un secret que
@@ -34,9 +26,7 @@ cadre de l'authentification à deux facteurs.
   \label{fig:facteurs}
 \end{figure}
 
-% ---------------------------------------------------------------------
-% SECTION 2 : Définition et types
-% ---------------------------------------------------------------------
+
 \section{Définition et types de biométrie}
 
 \subsection{Définition}
@@ -83,9 +73,7 @@ On distingue la biométrie \emph{physique}, liée à l'anatomie, et la biométri
   \label{tab:types}
 \end{table}
 
-% ---------------------------------------------------------------------
-% SECTION 3 : Fonctionnement
-% ---------------------------------------------------------------------
+
 \section{Fonctionnement d'un système biométrique}
 
 Un système biométrique fonctionne en deux phases (figure~\ref{fig:processus}).
@@ -128,9 +116,7 @@ Il faut distinguer deux modes :
 \end{itemize}
 Dans le cadre de la 2FA, on utilise toujours la \textbf{vérification}.
 
-% ---------------------------------------------------------------------
-% SECTION 4 : Fiabilité
-% ---------------------------------------------------------------------
+
 \section{Mesurer la fiabilité : FAR, FRR et EER}
 
 Comme la comparaison repose sur un score, un système biométrique peut se
@@ -169,9 +155,7 @@ Touch ID, et 1 sur 1\,000\,000 avec Face ID.
   \label{fig:farfrr}
 \end{figure}
 
-% ---------------------------------------------------------------------
-% SECTION 5 : Biométrie et 2FA
-% ---------------------------------------------------------------------
+
 \section{La biométrie dans l'authentification à deux facteurs}
 
 Dans la pratique, la biométrie est rarement envoyée sur Internet. Elle sert
@@ -198,9 +182,7 @@ grande échelle.
   \label{fig:smartphone}
 \end{figure}
 
-% ---------------------------------------------------------------------
-% SECTION 6 : Avantages et limites
-% ---------------------------------------------------------------------
+
 \section{Avantages et limites}
 
 \begin{table}[h]
@@ -241,9 +223,7 @@ les données \og sensibles \fg{}. C'est pourquoi les bonnes pratiques
 recommandent de conserver le gabarit uniquement sur l'appareil de
 l'utilisateur plutôt que dans une base centrale.
 
-% ---------------------------------------------------------------------
-% SECTION 7 : Conclusion
-% ---------------------------------------------------------------------
+
 \section{Conclusion}
 
 La biométrie apporte un facteur d'authentification à la fois pratique et
@@ -255,20 +235,5 @@ exemple une passkey, plutôt que comme un mot de passe envoyé à un serveur
 . Utilisée ainsi, elle constitue l'une des formes de 2FA les plus
 simples et les plus sûres.
 
-% ---------------------------------------------------------------------
-% SECTION 8 : Références (sources de ce chapitre uniquement)
-% ---------------------------------------------------------------------
-\section*{Références}
-\addcontentsline{toc}{section}{Références}
-\begin{itemize}
-  \item CNIL, \textit{Biométrie}, \url{https://www.cnil.fr/fr/biometrie}.
-  \item NIST, \textit{SP 800-63B -- Digital Identity Guidelines:
-        Authentication and Lifecycle Management}.
-  \item ISO/IEC 19795-1, \textit{Biometric performance testing and reporting}.
-  \item ISO/IEC 30107-3, \textit{Biometric presentation attack detection}.
-  \item FIDO Alliance, \textit{FIDO2 : WebAuthn et CTAP},
-        \url{https://fidoalliance.org/fido2/}.
-  \item CNDP, \textit{Loi n° 09-08 relative à la protection des personnes
-        physiques à l'égard du traitement des données à caractère personnel},
-        \url{https://www.cndp.ma}.
-\end{itemize}
+
+

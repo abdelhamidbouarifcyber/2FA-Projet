@@ -1,8 +1,13 @@
 \babel@toc {french}{}\relax 
-\beamer@sectionintoc {1}{Qu'est-ce que TOTP ?}{8}{0}{1}
-\beamer@sectionintoc {2}{Comment ça marche ?}{9}{0}{2}
-\beamer@sectionintoc {3}{Avantages et Limites}{16}{0}{3}
-\beamer@sectionintoc {4}{Conclusion}{17}{0}{4}
-\beamer@sectionintoc {5}{La biométrie}{20}{0}{5}
-\beamer@sectionintoc {6}{Clés de sécurité et passkeys}{32}{0}{6}
-\beamer@sectionintoc {7}{Comparaison et conclusion}{38}{0}{7}
+\beamer@sectionintoc {1}{Introduction}{3}{0}{1}
+\beamer@sectionintoc {2}{Pourquoi renforcer l'authentification ?}{4}{0}{2}
+\beamer@sectionintoc {3}{Authentification par SMS : OTP}{5}{0}{3}
+\beamer@subsectionintoc {3}{1}{Avantages et limites du SMS OTP}{6}{0}{3}
+\beamer@sectionintoc {4}{Qu'est-ce que TOTP ?}{7}{0}{4}
+\beamer@sectionintoc {5}{Comment ça marche ?}{8}{0}{5}
+\beamer@sectionintoc {6}{Avantages et Limites}{15}{0}{6}
+\beamer@sectionintoc {7}{Conclusion}{16}{0}{7}
+\beamer@sectionintoc {8}{La biométrie}{19}{0}{8}
+\beamer@sectionintoc {9}{Clés de sécurité et passkeys}{30}{0}{9}
+\beamer@sectionintoc {10}{Comparaison et conclusion}{36}{0}{10}
+\beamer@sectionintoc {11}{Bibliographie}{38}{0}{11}

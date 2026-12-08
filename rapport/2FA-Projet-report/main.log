@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.12)  7 DEC 2026 23:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.12)  8 DEC 2026 16:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1346,8 +1346,8 @@ Package hyperref Info: Link coloring OFF on input line 32.
 <images/logo.png, id=294, 469.755pt x 197.73875pt>
 File: images/logo.png Graphic file (type png)
 <use images/logo.png>
-Package pdftex.def Info: images/logo.png  used on input line 42.
-(pdftex.def)             Requested size: 216.29779pt x 91.04872pt.
+Package pdftex.def Info: images/logo.png  used on input line 39.
+(pdftex.def)             Requested size: 202.77917pt x 85.35826pt.
  [1
 
 {C:/Users/ORDIKAZION/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./image
@@ -1366,7 +1366,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.38 ...hentification biom√©trique}{15}{chapter.3}
+l.38 ...hentification biom√©trique}{14}{chapter.3}
                                                   % [1
 
 ])
@@ -1383,52 +1383,63 @@ Chapitre 1.
 
 LaTeX Warning: Citation 'nist63b4' on page 4 undefined on input line 58.
 
-<images/etapes.png, id=385, 1678.27pt x 944.52875pt>
+<images/etape.png, id=385, 1780.6525pt x 890.32625pt>
+File: images/etape.png Graphic file (type png)
+<use images/etape.png>
+Package pdftex.def Info: images/etape.png  used on input line 105.
+(pdftex.def)             Requested size: 250.38564pt x 125.18823pt.
+[4 <./images/etape.png (PNG copy)>]
+<images/etapes.png, id=398, 1678.27pt x 944.52875pt>
 File: images/etapes.png Graphic file (type png)
 <use images/etapes.png>
-Package pdftex.def Info: images/etapes.png  used on input line 138.
+Package pdftex.def Info: images/etapes.png  used on input line 120.
 (pdftex.def)             Requested size: 432.48051pt x 243.39542pt.
-[4] [5 <./images/etapes.png (PNG copy)>]
+<images/figure2.png, id=399, 1678.27pt x 944.52875pt>
+File: images/figure2.png Graphic file (type png)
+<use images/figure2.png>
+Package pdftex.def Info: images/figure2.png  used on input line 140.
+(pdftex.def)             Requested size: 250.38564pt x 140.90935pt.
+ [5 <./images/etapes.png (PNG copy)>]
 
-LaTeX Warning: Citation 'nist63b4' on page 6 undefined on input line 210.
+LaTeX Warning: Citation 'nist63b4' on page 6 undefined on input line 176.
 
-[6]) (chapters/partie2.tex [7]
+) (chapters/partie2.tex [6 <./images/figure2.png (PNG copy)>]
 Chapitre 2.
-<images/image1.jpg, id=422, 634.37pt x 317.185pt>
+<images/image1.jpg, id=419, 634.37pt x 317.185pt>
 File: images/image1.jpg Graphic file (type jpg)
 <use images/image1.jpg>
 Package pdftex.def Info: images/image1.jpg  used on input line 83.
 (pdftex.def)             Requested size: 273.14923pt x 136.57564pt.
-[8
+[7
 
 ]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
 nput line 103.
-<images/image2.jpg, id=427, 624.3325pt x 322.20375pt>
+<images/image2.jpg, id=424, 624.3325pt x 322.20375pt>
 File: images/image2.jpg Graphic file (type jpg)
 <use images/image2.jpg>
 Package pdftex.def Info: images/image2.jpg  used on input line 117.
 (pdftex.def)             Requested size: 227.62206pt x 117.46819pt.
- [9 <./images/image1.jpg> <./images/image2.jpg>]
-<images/image3.jpg, id=451, 1284.8pt x 722.7pt>
+ [8 <./images/image1.jpg> <./images/image2.jpg>]
+<images/image3.jpg, id=448, 1284.8pt x 722.7pt>
 File: images/image3.jpg Graphic file (type jpg)
 <use images/image3.jpg>
 Package pdftex.def Info: images/image3.jpg  used on input line 138.
 (pdftex.def)             Requested size: 409.71692pt x 230.46371pt.
- [10 <./images/image3.jpg>]
-[11]
+ [9 <./images/image3.jpg>]
+[10]
 (C:\Users\ORDIKAZION\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.
 sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10.95> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 230.
-<images/image4.png, id=484, 1722.435pt x 807.015pt>
+<images/image4.png, id=482, 1722.435pt x 807.015pt>
 File: images/image4.png Graphic file (type png)
 <use images/image4.png>
 Package pdftex.def Info: images/image4.png  used on input line 254.
 (pdftex.def)             Requested size: 364.19667pt x 170.63567pt.
- [12 <./images/image4.png>]
+ [11 <./images/image4.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 323--324
 []|\T1/cmr/m/n/12 VÈrifier l'URL ; uti-li-ser
  []
@@ -1443,38 +1454,38 @@ Underfull \hbox (badness 10000) in paragraph at lines 330--330
 []|\T1/cmr/m/n/12 RÈutilisation d'un code
  []
 
-[13]) (chapters/partie3.tex [14]
+[12]) (chapters/partie3.tex [13]
 Chapitre 3.
-<images/photo1.png, id=526, 2208.25pt x 1076.02pt>
+<images/photo1.png, id=524, 2208.25pt x 1076.02pt>
 File: images/photo1.png Graphic file (type png)
 <use images/photo1.png>
-Package pdftex.def Info: images/photo1.png  used on input line 32.
+Package pdftex.def Info: images/photo1.png  used on input line 24.
 (pdftex.def)             Requested size: 386.96027pt x 188.5526pt.
-[15
+[14
 
  <./images/photo1.png (PNG copy)>]
-<images/photo2.png, id=534, 2007.5pt x 726.715pt>
+<images/photo2.png, id=532, 2007.5pt x 726.715pt>
 File: images/photo2.png Graphic file (type png)
 <use images/photo2.png>
-Package pdftex.def Info: images/photo2.png  used on input line 63.
+Package pdftex.def Info: images/photo2.png  used on input line 53.
 (pdftex.def)             Requested size: 364.19667pt x 131.8343pt.
- [16 <./images/photo2.png (PNG copy)>]
-<images/photo3.png, id=543, 2007.5pt x 1192.455pt>
+ [15 <./images/photo2.png (PNG copy)>]
+<images/photo3.png, id=541, 2007.5pt x 1192.455pt>
 File: images/photo3.png Graphic file (type png)
 <use images/photo3.png>
-Package pdftex.def Info: images/photo3.png  used on input line 113.
+Package pdftex.def Info: images/photo3.png  used on input line 101.
 (pdftex.def)             Requested size: 455.24411pt x 270.40146pt.
 
-[17 <./images/photo3.png (PNG copy)>]
-<images/photo5.png, id=549, 325.215pt x 210.3057pt>
+[16 <./images/photo3.png (PNG copy)>]
+<images/photo5.png, id=547, 325.215pt x 210.3057pt>
 File: images/photo5.png Graphic file (type png)
 <use images/photo5.png>
-Package pdftex.def Info: images/photo5.png  used on input line 167.
+Package pdftex.def Info: images/photo5.png  used on input line 153.
 (pdftex.def)             Requested size: 341.43307pt x 220.81145pt.
-<images/photo4.png, id=550, 1806.75pt x 1076.02pt>
+<images/photo4.png, id=548, 1806.75pt x 1076.02pt>
 File: images/photo4.png Graphic file (type png)
 <use images/photo4.png>
-Package pdftex.def Info: images/photo4.png  used on input line 196.
+Package pdftex.def Info: images/photo4.png  used on input line 180.
 (pdftex.def)             Requested size: 273.14923pt x 162.6767pt.
 
 
@@ -1483,38 +1494,32 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[18 <./images/photo5.png (PNG copy)>] [19 <./images/photo4.png (PNG copy)>]
-Overfull \hbox (6.79091pt too wide) in paragraph at lines 269--271
-[]\T1/cmr/m/n/12 FIDO Al-liance, \T1/cmr/m/it/12 FIDO2 : We-bAuthn et CTAP\T1/c
-mr/m/n/12 , []$\T1/cmtt/m/n/12 https : / / fidoalliance . org / fido2/$[]\T1/cm
-r/m/n/12 . 
- []
-
-) (chapters/partie4.tex [20]
+[17 <./images/photo5.png (PNG copy)>]) (chapters/partie4.tex [18 <./images/phot
+o4.png (PNG copy)>]
 Chapitre 4.
-<images/yubikey-gamme.png, id=571, 630.355pt x 270.00874pt>
+<images/yubikey-gamme.png, id=561, 630.355pt x 270.00874pt>
 File: images/yubikey-gamme.png Graphic file (type png)
 <use images/yubikey-gamme.png>
 Package pdftex.def Info: images/yubikey-gamme.png  used on input line 25.
 (pdftex.def)             Requested size: 341.43307pt x 146.25162pt.
 
-LaTeX Warning: Citation 'p4-yubico-fido2' on page 21 undefined on input line 34
+LaTeX Warning: Citation 'p4-yubico-fido2' on page 19 undefined on input line 34
 .
 
 
-LaTeX Warning: Citation 'p4-duo' on page 21 undefined on input line 34.
+LaTeX Warning: Citation 'p4-duo' on page 19 undefined on input line 34.
 
-[21
+[19
 
  <./images/yubikey-gamme.png>]
 
-LaTeX Warning: Citation 'p4-yubico-dev' on page 22 undefined on input line 73.
+LaTeX Warning: Citation 'p4-yubico-dev' on page 20 undefined on input line 73.
 
 
-LaTeX Warning: Citation 'p4-duo' on page 22 undefined on input line 108.
+LaTeX Warning: Citation 'p4-duo' on page 20 undefined on input line 108.
 
 
-LaTeX Warning: Citation 'p4-privacyguides' on page 22 undefined on input line 1
+LaTeX Warning: Citation 'p4-privacyguides' on page 20 undefined on input line 1
 08.
 
 
@@ -1524,39 +1529,39 @@ IDO2 [], [].
  []
 
 
-LaTeX Warning: Citation 'p4-yubikey' on page 22 undefined on input line 129.
+LaTeX Warning: Citation 'p4-yubikey' on page 20 undefined on input line 129.
 
-[22]
-<images/yubikey-5.png, id=590, 227.85126pt x 501.875pt>
+[20]
+<images/yubikey-5.png, id=580, 227.85126pt x 501.875pt>
 File: images/yubikey-5.png Graphic file (type png)
 <use images/yubikey-5.png>
 Package pdftex.def Info: images/yubikey-5.png  used on input line 135.
 (pdftex.def)             Requested size: 71.04688pt x 156.49014pt.
 
 
-LaTeX Warning: Citation 'p4-yubico-fido2' on page 23 undefined on input line 16
+LaTeX Warning: Citation 'p4-yubico-fido2' on page 21 undefined on input line 16
 2.
 
-<images/passkey-faceid.png, id=591, 1204.5pt x 672.5125pt>
+<images/passkey-faceid.png, id=581, 1204.5pt x 672.5125pt>
 File: images/passkey-faceid.png Graphic file (type png)
 <use images/passkey-faceid.png>
 Package pdftex.def Info: images/passkey-faceid.png  used on input line 166.
 (pdftex.def)             Requested size: 318.66948pt x 177.92763pt.
 
-LaTeX Warning: Citation 'p4-fido-index' on page 23 undefined on input line 180.
+LaTeX Warning: Citation 'p4-fido-index' on page 21 undefined on input line 180.
 
 
-[23 <./images/yubikey-5.png (PNG copy)> <./images/passkey-faceid.png (PNG copy)
+[21 <./images/yubikey-5.png (PNG copy)> <./images/passkey-faceid.png (PNG copy)
 >]
 
-LaTeX Warning: Citation 'p4-fido-state' on page 24 undefined on input line 183.
+LaTeX Warning: Citation 'p4-fido-state' on page 22 undefined on input line 183.
 
 
 
-LaTeX Warning: Citation 'p4-fido-index' on page 24 undefined on input line 186.
+LaTeX Warning: Citation 'p4-fido-index' on page 22 undefined on input line 186.
 
 
-<images/limites-icones.png, id=599, 1413.28pt x 770.88pt>
+<images/limites-icones.png, id=589, 1413.28pt x 770.88pt>
 File: images/limites-icones.png Graphic file (type png)
 <use images/limites-icones.png>
 Package pdftex.def Info: images/limites-icones.png  used on input line 207.
@@ -1566,19 +1571,25 @@ Overfull \hbox (2.02164pt too wide) in paragraph at lines 192--209
 []$[]$  $[]$ 
  []
 
-[24 <./images/limites-icones.png (PNG copy)>]
+[22 <./images/limites-icones.png (PNG copy)>]
 
-LaTeX Warning: Citation 'p4-anssi' on page 25 undefined on input line 266.
+LaTeX Warning: Citation 'p4-anssi' on page 23 undefined on input line 266.
 
 
-LaTeX Warning: Citation 'p4-privacyguides' on page 25 undefined on input line 2
+LaTeX Warning: Citation 'p4-privacyguides' on page 23 undefined on input line 2
 70.
 
 )
 
-LaTeX Warning: Empty bibliography on input line 92.
+LaTeX Warning: Empty bibliography on input line 104.
 
-[25] (main.aux)
+[23]
+Overfull \hbox (22.18637pt too wide) in paragraph at lines 130--133
+[]\T1/cmr/m/n/12 FIDO Al-liance. \T1/cmr/m/it/12 FIDO2 : We-bAuthn and CTAP Spe
+-ci-fi-ca-tions\T1/cmr/m/n/12 . []$\T1/cmtt/m/n/12 https : / / fidoalliance .
+ []
+
+[24] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1591,7 +1602,7 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: B69EF7157D0C645807393CA4108090B5;12026.
+(rerunfilecheck)             Checksum: 769FB1442DC382973E8B2B2A1D86D1AD;12026.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                main
@@ -1602,36 +1613,36 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 38831 strings out of 467870
- 781034 string characters out of 5415934
- 1789778 words of memory out of 5000000
- 66962 multiletter control sequences out of 15000+600000
- 649526 words of font info for 88 fonts, out of 8000000 for 9000
+ 38775 strings out of 467870
+ 780239 string characters out of 5415934
+ 1789777 words of memory out of 5000000
+ 66908 multiletter control sequences out of 15000+600000
+ 648677 words of font info for 87 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  86i,10n,96p,1199b,2318s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600
-\tcrm1095.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappe
-n/ec/dpi600\tcrm1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljf
-our/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\f
-onts/pk/ljfour/jknappen/ec/dpi600\tcti1200.pk> <C:\Users\ORDIKAZION\AppData\Loc
+\tcti1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappe
+n/ec/dpi600\tcrm1095.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljf
+our/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\f
+onts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\ORDIKAZION\AppData\Loc
 al\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecit1095.pk> <C:\Users\ORDIKAZION\
-AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\
-ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0600.pk>
+AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\
+ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk>
  <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\e
-ctt1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
-ec/dpi600\ecrm0800.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfou
+crm0600.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
+ec/dpi600\ectt1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfou
 r/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fon
 ts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\ORDIKAZION\AppData\Local
 \MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1095.pk> <C:\Users\ORDIKAZION\Ap
 pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1200.pk> <C:\Users\OR
-DIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <
+DIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <
 C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecb
 x1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
-/dpi600\ecbx2488.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/
-jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts
-/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\ORDIKAZION\AppData\Local\M
-iKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1728.pk> <C:\Users\ORDIKAZION\AppD
-ata\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2986.pk> <C:\Users\ORDI
+/dpi600\ecrm1440.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/
+jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts
+/pk/ljfour/jknappen/ec/dpi600\ecti1728.pk> <C:\Users\ORDIKAZION\AppData\Local\M
+iKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\ORDIKAZION\AppD
+ata\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1728.pk> <C:\Users\ORDI
 KAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk><C:/
 Users/ORDIKAZION/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
 mex10.pfb><C:/Users/ORDIKAZION/AppData/Local/Programs/MiKTeX/fonts/type1/public
@@ -1640,9 +1651,9 @@ s/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/ORDIKAZION/AppData/Local/Program
 s/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/ORDIKAZION/AppData/
 Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ORDIKAZ
 ION/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (26 pages, 4206148 bytes).
+Output written on main.pdf (25 pages, 6424412 bytes).
 PDF statistics:
- 1522 PDF objects out of 1728 (max. 8388607)
- 178 named destinations out of 1000 (max. 500000)
- 736 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1511 PDF objects out of 1728 (max. 8388607)
+ 177 named destinations out of 1000 (max. 500000)
+ 746 words of extra memory for PDF output out of 10000 (max. 10000000)
 
