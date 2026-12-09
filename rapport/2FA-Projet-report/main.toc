@@ -13,51 +13,52 @@
 \contentsline {subsection}{\numberline {1.3.3}Avantages du SMS OTP}{5}{subsection.1.3.3}%
 \contentsline {subsection}{\numberline {1.3.4}Risques et limites du SMS OTP}{6}{subsection.1.3.4}%
 \contentsline {section}{\numberline {1.4}Synthèse}{6}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Introduction}{7}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Qu'est-ce que le TOTP ?}{7}{section.1.6}%
-\contentsline {section}{\numberline {1.7}Principe de fonctionnement}{7}{section.1.7}%
-\contentsline {subsection}{\numberline {1.7.1}Phase 1 : l'inscription}{7}{subsection.1.7.1}%
-\contentsline {subsection}{\numberline {1.7.2}Phase 2 : l'authentification}{8}{subsection.1.7.2}%
-\contentsline {section}{\numberline {1.8}Fondements mathématiques}{8}{section.1.8}%
-\contentsline {subsection}{\numberline {1.8.1}Le compteur de temps}{8}{subsection.1.8.1}%
-\contentsline {subsection}{\numberline {1.8.2}Calcul du code}{9}{subsection.1.8.2}%
+\contentsline {chapter}{\numberline {2}TOTP}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Qu'est-ce que le TOTP ?}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Principe de fonctionnement}{7}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Phase 1 : l'inscription}{7}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Phase 2 : l'authentification}{8}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Fondements mathématiques}{9}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Le compteur de temps}{9}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Calcul du code}{9}{subsection.2.4.2}%
 \contentsline {subsubsection}{Étapes du calcul}{9}{section*.2}%
-\contentsline {subsubsection}{Exemple numérique}{9}{section*.3}%
-\contentsline {section}{\numberline {1.9}Vérification et implémentation}{10}{section.1.9}%
-\contentsline {subsection}{\numberline {1.9.1}Vérification côté serveur}{10}{subsection.1.9.1}%
-\contentsline {subsection}{\numberline {1.9.2}Exemple en Python}{10}{subsection.1.9.2}%
-\contentsline {section}{\numberline {1.10}Avantages et limites}{10}{section.1.10}%
-\contentsline {subsection}{\numberline {1.10.1}Avantages}{10}{subsection.1.10.1}%
-\contentsline {subsection}{\numberline {1.10.2}Limites}{11}{subsection.1.10.2}%
-\contentsline {section}{\numberline {1.11}Comparaison et sécurité}{11}{section.1.11}%
-\contentsline {subsection}{\numberline {1.11.1}Bonnes pratiques}{11}{subsection.1.11.1}%
-\contentsline {section}{\numberline {1.12}Conclusion}{12}{section.1.12}%
-\contentsline {chapter}{\numberline {2}Authentification biométrique}{13}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Introduction}{13}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Définition et types de biométrie}{13}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Définition}{13}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Les deux grandes familles}{14}{subsection.2.2.2}%
-\contentsline {section}{\numberline {2.3}Fonctionnement d'un système biométrique}{14}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}L'enrôlement}{14}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}La vérification}{15}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}Vérification et identification}{15}{subsection.2.3.3}%
-\contentsline {section}{\numberline {2.4}Mesurer la fiabilité : FAR, FRR et EER}{15}{section.2.4}%
-\contentsline {section}{\numberline {2.5}La biométrie dans l'authentification à deux facteurs}{16}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Avantages et limites}{17}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Les attaques et les protections}{17}{subsection.2.6.1}%
-\contentsline {subsection}{\numberline {2.6.2}Le respect de la vie privée}{17}{subsection.2.6.2}%
-\contentsline {section}{\numberline {2.7}Conclusion}{17}{section.2.7}%
-\contentsline {chapter}{\numberline {3}Clés de sécurité, comparaison et conclusion}{19}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Les clés de sécurité physiques}{19}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Définition}{19}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Le standard FIDO2}{19}{subsection.3.1.2}%
-\contentsline {section}{\numberline {3.2}Fonctionnement}{20}{section.3.2}%
+\contentsline {subsubsection}{Exemple numérique}{10}{section*.3}%
+\contentsline {section}{\numberline {2.5}Vérification et implémentation}{10}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Vérification côté serveur}{10}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Exemple en Python}{10}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Avantages et limites}{10}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Avantages}{10}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Limites}{11}{subsection.2.6.2}%
+\contentsline {section}{\numberline {2.7}Comparaison et sécurité}{11}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Bonnes pratiques}{12}{subsection.2.7.1}%
+\contentsline {section}{\numberline {2.8}Conclusion}{12}{section.2.8}%
+\contentsline {chapter}{\numberline {3}Authentification biométrique}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{13}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Définition et types de biométrie}{13}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Définition}{13}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Les deux grandes familles}{14}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Fonctionnement d'un système biométrique}{14}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}L'enrôlement}{14}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}La vérification}{15}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Vérification et identification}{15}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Mesurer la fiabilité : FAR, FRR et EER}{15}{section.3.4}%
+\contentsline {section}{\numberline {3.5}La biométrie dans l'authentification à deux facteurs}{16}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Avantages et limites}{17}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Les attaques et les protections}{17}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Le respect de la vie privée}{17}{subsection.3.6.2}%
+\contentsline {section}{\numberline {3.7}Conclusion}{17}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Clés de sécurité, comparaison et conclusion}{19}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Les clés de sécurité physiques}{19}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Définition}{19}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Le standard FIDO2}{19}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Fonctionnement}{20}{section.4.2}%
 \contentsline {paragraph}{Inscription.}{20}{section*.4}%
 \contentsline {paragraph}{Connexion.}{20}{section*.5}%
-\contentsline {section}{\numberline {3.3}Résistance au phishing}{20}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Exemple concret : la YubiKey 5 NFC}{21}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Les passkeys (clés d'accès)}{21}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Limites des clés physiques}{22}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Tableau comparatif des quatre méthodes}{22}{section.3.7}%
-\contentsline {section}{\numberline {3.8}Conclusion}{23}{section.3.8}%
-\contentsline {section}{Références}{23}{section*.7}%
+\contentsline {section}{\numberline {4.3}Résistance au phishing}{20}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Exemple concret : la YubiKey 5 NFC}{21}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Les passkeys (clés d'accès)}{21}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Limites des clés physiques}{22}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Tableau comparatif des quatre méthodes}{22}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Conclusion}{23}{section.4.8}%
+\contentsline {section}{Références}{24}{section*.7}%

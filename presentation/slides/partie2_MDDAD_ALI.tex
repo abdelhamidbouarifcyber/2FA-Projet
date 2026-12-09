@@ -1,0 +1,87 @@
+\section{Qu'est-ce que TOTP ?}
+
+\begin{frame}{Qu'est-ce que TOTP ?}
+	\begin{columns}
+		\column{0.58\textwidth}
+		\begin{block}{Définition}
+			\textbf{TOTP} = \textbf{Time-based One-Time Password} \\
+			Un code à \textbf{6 chiffres} qui change toutes les \textbf{30 secondes}.
+		\end{block}
+		\begin{exampleblock}{Applications}
+			Google Authenticator, Microsoft Authenticator, Authy
+		\end{exampleblock}
+		
+		\column{0.38\textwidth}
+		\includegraphics[width=\linewidth,height=5.5cm,keepaspectratio]{images/0_jOV004Lr9qZ8Qe5Z}
+	\end{columns}
+\end{frame}
+
+\section{Comment ça marche ?}
+
+\begin{frame}{Inscription et connexion}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\textbf{Inscription (une fois) :}
+		\begin{enumerate}
+			\item<1-> Le serveur crée une \textbf{clé secrète $K$}
+			\item<2-> Il l'affiche en \textbf{QR Code}
+			\item<3-> Tu le scannes avec l'application
+		\end{enumerate}
+		
+		\column{0.48\textwidth}
+		\textbf{Connexion :}
+		\begin{enumerate}
+			\item<4-> L'application affiche un code
+			\item<5-> Tu le saisis
+			\item<6-> Le serveur recalcule et compare
+		\end{enumerate}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{La formule de TOTP}
+	\[
+	T = \left\lfloor \frac{t - T_0}{30} \right\rfloor
+	\qquad
+	\text{TOTP} = \text{HOTP}(K, T)
+	\]
+	\begin{itemize}
+		\item $K$ : la clé secrète partagée
+		\item $t$ : l'heure actuelle, $T_0 = 0$ : le point de départ
+		\item $T$ : le compteur, qui change toutes les 30 s
+	\end{itemize}
+\end{frame}
+
+\section{Avantages et Limites}
+
+\begin{frame}{Avantages et limites}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{exampleblock}{Avantages}
+			\begin{itemize}
+				\item Gratuit et simple
+				\item Fonctionne sans internet
+				\item Pas de SIM Swapping
+			\end{itemize}
+		\end{exampleblock}
+		
+		\column{0.48\textwidth}
+		\begin{alertblock}{Limites}
+			\begin{itemize}
+				\item Téléphone perdu = accès bloqué
+				\item Heure mal synchronisée = erreur
+				\item Clé secrète volée = danger
+			\end{itemize}
+		\end{alertblock}
+	\end{columns}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+	\begin{itemize}
+		\item<1-> Plus sûr que le mot de passe seul et que le SMS
+		\item<2-> Utilisé par Google, Facebook, GitHub
+		\item<3-> À retenir : garder ses codes de secours
+	\end{itemize}
+	
+\end{frame}

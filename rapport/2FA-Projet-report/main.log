@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.12)  8 DEC 2026 21:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.12)  9 DEC 2026 17:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1235,6 +1235,9 @@ Package babel Info: 'french' activates 'french' shorthands.
 (babel)             Reported on input line 12.
 
 
+LaTeX Warning: Label `tab:bilan-sms' multiply defined.
+
+
 LaTeX Warning: Label `fig:facteurs' multiply defined.
 
 )
@@ -1343,11 +1346,11 @@ Package hyperref Info: Link coloring OFF on input line 32.
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
-<images/logo.png, id=274, 469.755pt x 197.73875pt>
+<images/logo.png, id=278, 469.755pt x 197.73875pt>
 File: images/logo.png Graphic file (type png)
 <use images/logo.png>
 Package pdftex.def Info: images/logo.png  used on input line 39.
-(pdftex.def)             Requested size: 135.18611pt x 56.9055pt.
+(pdftex.def)             Requested size: 295.90588pt x 124.55797pt.
  [1
 
 {C:/Users/ORDIKAZION/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./image
@@ -1366,7 +1369,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.42 ....2}La vérification}{15}{subsection.2.3.2}
+l.41 ...un système biométrique}{14}{section.3.3}
                                                   % [1
 
 ])
@@ -1374,59 +1377,57 @@ l.42 ....2}La vérification}{15}{subsection.2.3.2}
 \openout6 = `main.toc'.
 
  [2]
-(chapters/partie1.tex
+(chapters/partie1_Abdelhamid_BOUARIF.tex
 Chapitre 1.
 [3
 
 
 ]
-
-LaTeX Warning: Citation 'nist63b4' on page 4 undefined on input line 58.
-
-<images/etape.png, id=361, 1780.6525pt x 890.32625pt>
+<images/etape.png, id=366, 1780.6525pt x 890.32625pt>
 File: images/etape.png Graphic file (type png)
 <use images/etape.png>
-Package pdftex.def Info: images/etape.png  used on input line 105.
+Package pdftex.def Info: images/etape.png  used on input line 109.
 (pdftex.def)             Requested size: 250.38564pt x 125.18823pt.
-[4 <./images/etape.png (PNG copy)>]
-<images/etapes.png, id=374, 1678.27pt x 944.52875pt>
+ [4 <./images/etape.png (PNG copy)>]
+<images/etapes.png, id=379, 1678.27pt x 944.52875pt>
 File: images/etapes.png Graphic file (type png)
 <use images/etapes.png>
-Package pdftex.def Info: images/etapes.png  used on input line 120.
+Package pdftex.def Info: images/etapes.png  used on input line 124.
 (pdftex.def)             Requested size: 432.48051pt x 243.39542pt.
-<images/figure2.png, id=375, 1678.27pt x 944.52875pt>
+<images/figure2.png, id=380, 1678.27pt x 944.52875pt>
 File: images/figure2.png Graphic file (type png)
 <use images/figure2.png>
-Package pdftex.def Info: images/figure2.png  used on input line 140.
+Package pdftex.def Info: images/figure2.png  used on input line 144.
 (pdftex.def)             Requested size: 250.38564pt x 140.90935pt.
- [5 <./images/etapes.png (PNG copy)>]
-
-LaTeX Warning: Citation 'nist63b4' on page 6 undefined on input line 176.
-
-) (chapters/partie2.tex [6 <./images/figure2.png (PNG copy)>]
-<images/image1.jpg, id=396, 634.37pt x 317.185pt>
+ [5 <./images/etapes.png (PNG copy)>])
+(chapters/partie2_MDDAD_ALI.tex [6 <./images/figure2.png (PNG copy)>]
+Chapitre 2.
+<images/image1.jpg, id=401, 634.37pt x 317.185pt>
 File: images/image1.jpg Graphic file (type jpg)
 <use images/image1.jpg>
 Package pdftex.def Info: images/image1.jpg  used on input line 28.
 (pdftex.def)             Requested size: 273.14923pt x 136.57564pt.
- [7 <./images/image1.jpg>]
-<images/image2.jpg, id=407, 624.3325pt x 322.20375pt>
+[7
+
+]
+<images/image2.jpg, id=412, 624.3325pt x 322.20375pt>
 File: images/image2.jpg Graphic file (type jpg)
 <use images/image2.jpg>
 Package pdftex.def Info: images/image2.jpg  used on input line 52.
 (pdftex.def)             Requested size: 227.62206pt x 117.46819pt.
-<images/image3.jpg, id=409, 1284.8pt x 722.7pt>
+<images/image3.jpg, id=414, 1284.8pt x 722.7pt>
 File: images/image3.jpg Graphic file (type jpg)
 <use images/image3.jpg>
 Package pdftex.def Info: images/image3.jpg  used on input line 65.
 (pdftex.def)             Requested size: 409.71692pt x 230.46371pt.
- [8 <./images/image2.jpg>] [9 <./images/image3.jpg>]
-<images/image4.png, id=444, 1722.435pt x 807.015pt>
+ [8 <./images/image1.jpg> <./images/image2.jpg>] [9 <./images/image3.jpg>]
+<images/image4.png, id=448, 1722.435pt x 807.015pt>
 File: images/image4.png Graphic file (type png)
 <use images/image4.png>
 Package pdftex.def Info: images/image4.png  used on input line 125.
 (pdftex.def)             Requested size: 364.19667pt x 170.63567pt.
- [10 <./images/image4.png>]
+
+[10]
 Underfull \hbox (badness 10000) in paragraph at lines 169--169
 []|\T1/cmr/m/n/12 V�rifier l'URL ; uti-li-ser
  []
@@ -1436,9 +1437,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 171--171
 []|\T1/cmr/m/n/12 Logiciel mal-
  []
 
-) (chapters/partie3.tex [11] [12]
-Chapitre 2.
-<images/photo2.png, id=464, 2007.5pt x 726.715pt>
+[11 <./images/image4.png>]) (chapters/partie3_Walid_DERROU.tex [12]
+Chapitre 3.
+<images/photo2.png, id=469, 2007.5pt x 726.715pt>
 File: images/photo2.png Graphic file (type png)
 <use images/photo2.png>
 Package pdftex.def Info: images/photo2.png  used on input line 24.
@@ -1446,25 +1447,25 @@ Package pdftex.def Info: images/photo2.png  used on input line 24.
 [13
 
  <./images/photo2.png (PNG copy)>]
-<images/photo3.png, id=472, 2007.5pt x 1192.455pt>
+<images/photo3.png, id=477, 2007.5pt x 1192.455pt>
 File: images/photo3.png Graphic file (type png)
 <use images/photo3.png>
 Package pdftex.def Info: images/photo3.png  used on input line 53.
 (pdftex.def)             Requested size: 364.19667pt x 216.32481pt.
  [14 <./images/photo3.png (PNG copy)>]
-<images/photo1.png, id=481, 2208.25pt x 1076.02pt>
+<images/photo1.png, id=486, 2208.25pt x 1076.02pt>
 File: images/photo1.png Graphic file (type png)
 <use images/photo1.png>
 Package pdftex.def Info: images/photo1.png  used on input line 101.
 (pdftex.def)             Requested size: 455.24411pt x 221.81694pt.
 
 [15 <./images/photo1.png (PNG copy)>]
-<images/photo5.png, id=487, 325.215pt x 210.3057pt>
+<images/photo5.png, id=492, 325.215pt x 210.3057pt>
 File: images/photo5.png Graphic file (type png)
 <use images/photo5.png>
 Package pdftex.def Info: images/photo5.png  used on input line 153.
 (pdftex.def)             Requested size: 341.43307pt x 220.81145pt.
-<images/photo4.png, id=488, 1806.75pt x 1076.02pt>
+<images/photo4.png, id=493, 1806.75pt x 1076.02pt>
 File: images/photo4.png Graphic file (type png)
 <use images/photo4.png>
 Package pdftex.def Info: images/photo4.png  used on input line 180.
@@ -1477,9 +1478,9 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [16 <./images/photo5.png (PNG copy)>] [17 <./images/photo4.png (PNG copy)>])
-(chapters/partie4.tex [18]
-Chapitre 3.
-<images/yubikey-gamme.png, id=505, 630.355pt x 270.00874pt>
+(chapters/partie4_Mehdi_Ben_Abdellah.tex [18]
+Chapitre 4.
+<images/yubikey-gamme.png, id=510, 630.355pt x 270.00874pt>
 File: images/yubikey-gamme.png Graphic file (type png)
 <use images/yubikey-gamme.png>
 Package pdftex.def Info: images/yubikey-gamme.png  used on input line 25.
@@ -1514,7 +1515,7 @@ IDO2 [], [].
 LaTeX Warning: Citation 'p4-yubikey' on page 20 undefined on input line 129.
 
 [20]
-<images/yubikey-5.png, id=524, 227.85126pt x 501.875pt>
+<images/yubikey-5.png, id=529, 227.85126pt x 501.875pt>
 File: images/yubikey-5.png Graphic file (type png)
 <use images/yubikey-5.png>
 Package pdftex.def Info: images/yubikey-5.png  used on input line 135.
@@ -1524,7 +1525,7 @@ Package pdftex.def Info: images/yubikey-5.png  used on input line 135.
 LaTeX Warning: Citation 'p4-yubico-fido2' on page 21 undefined on input line 16
 2.
 
-<images/passkey-faceid.png, id=525, 1204.5pt x 672.5125pt>
+<images/passkey-faceid.png, id=530, 1204.5pt x 672.5125pt>
 File: images/passkey-faceid.png Graphic file (type png)
 <use images/passkey-faceid.png>
 Package pdftex.def Info: images/passkey-faceid.png  used on input line 166.
@@ -1543,7 +1544,7 @@ LaTeX Warning: Citation 'p4-fido-state' on page 22 undefined on input line 183.
 LaTeX Warning: Citation 'p4-fido-index' on page 22 undefined on input line 186.
 
 
-<images/limites-icones.png, id=533, 1413.28pt x 770.88pt>
+<images/limites-icones.png, id=538, 1413.28pt x 770.88pt>
 File: images/limites-icones.png Graphic file (type png)
 <use images/limites-icones.png>
 Package pdftex.def Info: images/limites-icones.png  used on input line 207.
@@ -1561,12 +1562,12 @@ LaTeX Warning: Citation 'p4-anssi' on page 23 undefined on input line 266.
 LaTeX Warning: Citation 'p4-privacyguides' on page 23 undefined on input line 2
 70.
 
-)
+) [23]
 
-LaTeX Warning: Empty bibliography on input line 102.
+LaTeX Warning: Empty bibliography on input line 110.
 
-[23]
-Overfull \hbox (22.18637pt too wide) in paragraph at lines 128--131
+
+Overfull \hbox (22.18637pt too wide) in paragraph at lines 136--139
 []\T1/cmr/m/n/12 FIDO Al-liance. \T1/cmr/m/it/12 FIDO2 : We-bAuthn and CTAP Spe
 -ci-fi-ca-tions\T1/cmr/m/n/12 . []$\T1/cmtt/m/n/12 https : / / fidoalliance .
  []
@@ -1584,7 +1585,7 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 63FC076BFFA3E566966A7B7E42D05BED;10931.
+(rerunfilecheck)             Checksum: 0AF2451DCF38396D47EA61004750F683;10986.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                main
@@ -1595,10 +1596,10 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 38269 strings out of 467870
- 775093 string characters out of 5415934
- 1630027 words of memory out of 5000000
- 66444 multiletter control sequences out of 15000+600000
+ 38271 strings out of 467870
+ 775621 string characters out of 5415934
+ 1629012 words of memory out of 5000000
+ 66445 multiletter control sequences out of 15000+600000
  649598 words of font info for 87 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  86i,10n,96p,1199b,2291s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1611,9 +1612,9 @@ al\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\ORDIKAZION\
 AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\
 ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk>
  <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\e
-crm1095.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
-ec/dpi600\ecbx1095.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfou
-r/jknappen/ec/dpi600\eccc1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fon
+ccc1200.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/
+ec/dpi600\ecrm1095.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fonts/pk/ljfou
+r/jknappen/ec/dpi600\ecbx1095.pk> <C:\Users\ORDIKAZION\AppData\Local\MiKTeX\fon
 ts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\ORDIKAZION\AppData\Local
 \MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\ORDIKAZION\Ap
 pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk> <C:\Users\OR
@@ -1631,9 +1632,9 @@ s/cm/cmmi8.pfb><C:/Users/ORDIKAZION/AppData/Local/Programs/MiKTeX/fonts/type1/p
 ublic/amsfonts/cm/cmr12.pfb><C:/Users/ORDIKAZION/AppData/Local/Programs/MiKTeX/
 fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ORDIKAZION/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on main.pdf (25 pages, 6383205 bytes).
+Output written on main.pdf (25 pages, 6381493 bytes).
 PDF statistics:
- 1364 PDF objects out of 1440 (max. 8388607)
- 138 named destinations out of 1000 (max. 500000)
- 706 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1363 PDF objects out of 1440 (max. 8388607)
+ 139 named destinations out of 1000 (max. 500000)
+ 714 words of extra memory for PDF output out of 10000 (max. 10000000)
 

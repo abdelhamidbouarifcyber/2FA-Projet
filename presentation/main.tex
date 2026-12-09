@@ -6,28 +6,27 @@
 \usepackage[french]{babel}
 \usepackage{graphicx}
 \usepackage{url}
-\setbeamerfont{title}{size=\Huge,series=\bfseries}
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
-\setbeamerfont{normal text}{size=\normalsize}
+
 
 \title{L'Authentification 2FA }
-\institute{ENTA DAKHLA}
+\institute{ENTAD}
 
 
 
 \begin{document}
 \date{10 décembre 2026}
+\author{TOUS}
 	
 	
-	\begin{frame}[plain]
+	\begin{frame}
 		
-		\begin{columns}[c,onlytextwidth]
+		\begin{columns}
 			
 			\begin{column}{\textwidth}
 				\centering
 				
 			
-				\includegraphics[height=2.5	cm]{images/logo.png}
+				\includegraphics[width=0.45\textwidth]{images/logo.png}
 				
 				\vspace{0.5cm}
 				{\Large \textbf{M115 :  \textit{OUTILS NUMERIQUES, 
@@ -35,13 +34,17 @@
 							CULTURE DIGITALE}}}
 				
 		
-				\begin{center}
-					\colorbox{blue}{
-						\textcolor{white}{
+				\begin{exampleblock}
+					
+						\begin{center}
+							
+						
 							\Large\textbf{L'Authentification à Deux Facteurs (2FA)}
-						}
-					}
-				\end{center}
+							
+						\end{center}
+						
+					
+				\end{exampleblock}
 			
 				\rule{10cm}{0.5pt}
 				
@@ -86,15 +89,99 @@
 	
 	
 	\begin{frame}{Plan}
+		
 		\tableofcontents
 	\end{frame}
 	
-	\input{slides/partie1}
-	\input{slides/partie2}
-	\input{slides/partie3}
-	\input{slides/partie4}
 	
-	\begin{frame}[plain]
+	\author{Abdelhamid BOUARIF}
+	\input{slides/partie1_Abdelhamid_BOUARIF}
+	
+	\author{MDDAD ALI}
+	\input{slides/partie2_MDDAD_ALI}
+	
+	\author{Walid DERROU}
+	\input{slides/partie3_Walid_DERROU}
+	
+	\author{Mehdi Ben Abdellah}
+	\input{slides/partie4_Mehdi_Ben_Abdellah}
+	
+	\author{TOUS}
+	\section{Bibliographie}
+	
+	\small
+	
+	
+	\begin{frame}{Bibliographie}
+		
+		\begin{itemize}
+			
+			\item NIST (2025).
+			\textit{Digital Identity Guidelines: Authentication and Authenticator Management (SP 800-63B-4)}.
+			\url{https://doi.org/10.6028/NIST.SP.800-63B-4}
+			
+			\item ANSSI (2021).
+			\textit{Recommandations relatives à l'authentification multifacteur et aux mots de passe}.
+			\url{https://cyber.gouv.fr/}
+			
+			\item M'Raihi, D., et al. (2011).
+			\textit{TOTP: Time-Based One-Time Password Algorithm}.
+			RFC 6238.
+			\url{https://datatracker.ietf.org/doc/html/rfc6238}
+			
+			\item M'Raihi, D., et al. (2005).
+			\textit{HOTP: An HMAC-Based One-Time Password Algorithm}.
+			RFC 4226.
+			\url{https://datatracker.ietf.org/doc/html/rfc4226}
+			
+			\item W3C (2026).
+			\textit{Web Authentication: An API for accessing Public Key Credentials -- Level 3}.
+			\url{https://www.w3.org/TR/webauthn-3/}
+			
+			\item FIDO Alliance.
+			\textit{FIDO2: WebAuthn and CTAP Specifications}.
+			\url{https://fidoalliance.org/specifications-overview/}
+			
+			
+			
+			
+			
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{Bibliographie}
+		\begin{itemize}
+			\item CNIL (2025).
+			\textit{Recommandation relative à l'authentification multifacteur}.
+			\url{https://www.cnil.fr/fr/recommandation-mfa}
+			
+			
+			\item CNIL.
+			\textit{La biométrie : définition, fonctionnement et réglementation}.
+			\url{https://www.cnil.fr/fr/biometrie}
+			
+			
+			\item ISO/IEC 19795-1.
+			\textit{Biometric performance testing and reporting -- Part 1: Principles and framework}.
+			
+			
+			\item ISO/IEC 30107-3.
+			\textit{Biometric presentation attack detection -- Part 3: Testing and reporting}.
+			
+			\item Royaume du Maroc.
+			\textit{Loi n° 09-08 relative à la protection des données personnelles}.
+			CNDP.
+			\url{https://www.cndp.ma/}
+			
+		\end{itemize}
+		
+		\begin{center}
+			\textit{Date de consultation : 6 décembre 2026.}
+		\end{center}
+		
+	\end{frame}
+	
+	
+	\begin{frame}
 		
 		\begin{center}
 			
@@ -114,9 +201,11 @@
 			
 			{\small ENTA Dakhla -- Année universitaire 2026--2027}
 			
+			
 		\end{center}
 		
 	\end{frame}
+	
 	
 
 \end{document}

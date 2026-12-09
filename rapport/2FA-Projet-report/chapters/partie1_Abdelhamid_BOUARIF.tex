@@ -39,7 +39,7 @@ Ces deux notions sont différentes :
     personne, par exemple avec un mot de passe.
 \end{itemize}
 
-\noindent\textbf{Exemple :} l'étudiant indique son adresse e-mail pour
+\textbf{Exemple :} l'étudiant indique son adresse e-mail pour
 s'identifier, puis saisit son mot de passe pour s'authentifier.
 
 \subsection{Pourquoi le mot de passe seul ne suffit-il pas ?}
@@ -55,7 +55,7 @@ Le mot de passe est très utilisé, mais il présente plusieurs limites :
 
 Ainsi, si une personne obtient le mot de passe, elle peut parfois accéder
 directement au compte. L'ajout d'un deuxième facteur permet de renforcer
-la protection \cite{nist63b4}.
+la protection.
 
 \subsection{Les trois facteurs d'authentification}
 
@@ -72,21 +72,25 @@ Il existe trois grandes catégories de facteurs :
 
 \begin{table}[htbp]
     \centering
-    \caption{Les trois facteurs d'authentification}
-    \label{tab:facteurs}
+    
     \small
-    \begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}X X@{}}
-        \toprule
-        \textbf{Facteur} & \textbf{Explication} & \textbf{Exemples} \\
-        \midrule
+    \begin{tabular}{|c|c|c|}
+    	
+        \hline
+        \textbf{Facteur} & \textbf{Explication} & \textbf{Exemples} \\ \hline
+        
         Connaissance & Ce que l'utilisateur connaît &
-        Mot de passe, code PIN \\
+        Mot de passe, code PIN \\ \hline
         Possession & Ce que l'utilisateur possède &
-        Téléphone, application, clé de sécurité \\
+        Téléphone, application, clé de sécurité \\  \hline
         Biométrie & Ce qui caractérise l'utilisateur &
-        Empreinte, visage, iris \\
-        \bottomrule
-    \end{tabularx}
+        Empreinte, visage, iris \\ \hline
+        
+        
+        
+    \end{tabular}
+    \caption{Les trois facteurs de l'authentification}
+    \label{fig:les trois facteurs de l'authentification}
 \end{table}
 
 \subsection{Principe de l'authentification à deux facteurs (2FA)}
@@ -172,24 +176,24 @@ Malgré ses avantages, cette méthode présente quelques risques :
 Le SMS OTP apporte donc une protection supplémentaire par rapport au mot de
 passe seul. Cependant, il reste moins résistant au phishing que certaines
 méthodes plus récentes. Le NIST recommande de prendre en compte les risques
-liés à l'utilisation du réseau téléphonique pour l'authentification
-\cite{nist63b4}.
+liés à l'utilisation du réseau téléphonique pour l'authentification.
 
 \begin{table}[htbp]
     \centering
+    
+    \small
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{Avantages} & \textbf{Limites} \\ \hline 
+        
+        Simple à utiliser & Risque de SIM Swapping \\ \hline
+        Facile à comprendre & Risque d'interception \\ \hline
+        Pas d'application obligatoire & Vulnérable au phishing \\ \hline
+        Compatible avec de nombreux téléphones & Dépend du réseau mobile \\ \hline
+        
+    \end{tabular}
     \caption{Résumé des avantages et des limites du SMS OTP}
     \label{tab:bilan-sms}
-    \small
-    \begin{tabularx}{\textwidth}{@{}X X@{}}
-        \toprule
-        \textbf{Avantages} & \textbf{Limites} \\
-        \midrule
-        Simple à utiliser & Risque de SIM Swapping \\
-        Facile à comprendre & Risque d'interception \\
-        Pas d'application obligatoire & Vulnérable au phishing \\
-        Compatible avec de nombreux téléphones & Dépend du réseau mobile \\
-        \bottomrule
-    \end{tabularx}
 \end{table}
 
 \section{Synthèse}
