@@ -1,8 +1,8 @@
-
 \chapter{Authentification biométrique}
 \label{chap:biometrie}
 
 \section{Introduction}
+\label{sec:bio-intro}
 
 Les deux premiers facteurs d'authentification reposent sur un secret que
 l'on \emph{connaît} (mot de passe, code PIN) ou sur un objet que l'on
@@ -16,16 +16,14 @@ Aujourd'hui, la biométrie est présente dans la vie quotidienne : la plupart
 des smartphones se déverrouillent avec une empreinte digitale ou le visage,
 et de nombreuses applications bancaires l'utilisent pour valider une
 opération. Ce chapitre présente son principe, son fonctionnement, la façon
-de mesurer sa fiabilité, ainsi que ses avantages et ses limites dans le
-cadre de l'authentification à deux facteurs.
+de mesurer sa fiabilité, ainsi que ses avantages et ses limites.
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.85\textwidth]{images/photo2}
-  \caption{La biométrie correspond au facteur \og ce que je suis \fg{}}
-  \label{fig:facteurs}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=.85\textwidth]{images/photo2}
+	\caption{La biométrie correspond au facteur « ce que je suis »}
+	\label{fig:facteurs}
 \end{figure}
-
 
 \section{Définition et types de biométrie}
 
@@ -36,204 +34,182 @@ une personne à partir de caractéristiques \textbf{physiques} ou
 \textbf{comportementales} qui lui sont propres. Pour être utilisable, une
 caractéristique biométrique doit être :
 \begin{itemize}
-  \item \textbf{universelle} : présente chez presque tout le monde ;
-  \item \textbf{unique} : suffisamment différente d'une personne à l'autre ;
-  \item \textbf{permanente} : stable dans le temps ;
-  \item \textbf{mesurable} : facile à capturer avec un capteur.
+	\item \textbf{universelle} : présente chez presque tout le monde ;
+	\item \textbf{unique} : différente d'une personne à l'autre ;
+	\item \textbf{permanente} : stable dans le temps ;
+	\item \textbf{mesurable} : facile à capturer avec un capteur.
 \end{itemize}
 
 \subsection{Les deux grandes familles}
 
-On distingue la biométrie \emph{physique}, liée à l'anatomie, et la biométrie
+On distingue la biométrie \emph{physique}, liée au corps, et la biométrie
 \emph{comportementale}, liée à la manière d'agir de la personne
-(figure~\ref{fig:exemples} et tableau~\ref{tab:types}).
+(voir figure \ref{fig:exemples} et tableau \ref{tab:types}).
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.8\textwidth]{images/photo3}
-  \caption{Exemples de caractéristiques biométriques}
-  \label{fig:exemples}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=.8\textwidth]{images/photo3}
+	\caption{Exemples de caractéristiques biométriques}
+	\label{fig:exemples}
 \end{figure}
 
-\begin{table}[h]
-  \centering
-  \begin{tabular}{l l p{6.5cm}}
-    \toprule
-    \textbf{Famille} & \textbf{Exemple} & \textbf{Utilisation courante} \\
-    \midrule
-    Physique        & Empreinte digitale      & Smartphones, ordinateurs portables \\
-    Physique        & Reconnaissance faciale  & Face ID, Windows Hello \\
-    Physique        & Iris                    & Contrôle d'accès haute sécurité, aéroports \\
-    Comportementale & Voix                    & Serveurs vocaux bancaires \\
-    Comportementale & Frappe au clavier       & Détection de fraude en ligne \\
-    Comportementale & Signature               & Signature sur tablette \\
-    \bottomrule
-  \end{tabular}
-  \caption{Familles de biométrie et exemples d'utilisation}
-  \label{tab:types}
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{|l|l|l|}
+		\hline
+		\textbf{Famille} & \textbf{Exemple} & \textbf{Utilisation} \\ \hline
+		Physique & Empreinte digitale & Smartphones \\ \hline
+		Physique & Visage & Face ID, Windows Hello \\ \hline
+		Physique & Iris & Aéroports \\ \hline
+		Comportementale & Voix & Serveurs vocaux bancaires \\ \hline
+		Comportementale & Frappe au clavier & Détection de fraude \\ \hline
+		Comportementale & Signature & Signature sur tablette \\ \hline
+	\end{tabular}
+	\caption{Familles de biométrie et exemples}
+	\label{tab:types}
 \end{table}
-
 
 \section{Fonctionnement d'un système biométrique}
 
-Un système biométrique fonctionne en deux phases (figure~\ref{fig:processus}).
+Un système biométrique fonctionne en deux phases (voir figure \ref{fig:processus}).
 
 \subsection{L'enrôlement}
 
 Lors de la première utilisation, le capteur lit la caractéristique (par
 exemple le doigt). Le logiciel en extrait des \textbf{points
-caractéristiques} (les \emph{minuties} pour une empreinte : bifurcations et
-fins de crêtes) et construit un \textbf{gabarit}. Le gabarit est un modèle
-mathématique et non une photo : on ne peut normalement pas reconstruire
-l'image d'origine à partir de lui. Il est ensuite stocké, de préférence dans
-une puce sécurisée de l'appareil (\emph{Secure Enclave} chez Apple,
-\emph{TEE} sous Android).
+	caractéristiques} et construit un \textbf{gabarit}. Le gabarit est un modèle
+mathématique et non une photo. Il est ensuite stocké dans une puce sécurisée
+de l'appareil.
 
 \subsection{La vérification}
 
 À chaque connexion, une nouvelle capture est faite et comparée au gabarit
-enregistré. La comparaison ne donne jamais une correspondance parfaite : elle
-produit un \textbf{score de similarité}. Si ce score dépasse un
-\textbf{seuil} fixé, l'accès est accordé ; sinon il est refusé.
+enregistré. La comparaison produit un \textbf{score de similarité}. Si ce
+score dépasse un \textbf{seuil}, l'accès est accordé ; sinon il est refusé.
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=\textwidth]{images/photo1}
-  \caption{Les deux phases d'un système biométrique : enrôlement et vérification}
-  \label{fig:processus}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{images/photo1}
+	\caption{Les deux phases : enrôlement et vérification}
+	\label{fig:processus}
 \end{figure}
 
 \subsection{Vérification et identification}
 
 Il faut distinguer deux modes :
-\begin{itemize}
-  \item \textbf{Vérification (1 contre 1)} : l'utilisateur prétend être
-        quelqu'un, le système compare sa capture à \emph{un seul} gabarit.
-        C'est le cas du déverrouillage d'un téléphone.
-  \item \textbf{Identification (1 contre N)} : le système cherche
-        \emph{qui} est la personne parmi tous les gabarits d'une base.
-        C'est le cas de certains contrôles policiers.
-\end{itemize}
+\begin{enumerate}
+	\item \textbf{Vérification (1 contre 1)} : le système compare la capture
+	à \emph{un seul} gabarit. C'est le cas du déverrouillage d'un téléphone.
+	\item \textbf{Identification (1 contre N)} : le système cherche
+	\emph{qui} est la personne parmi tous les gabarits d'une base.
+\end{enumerate}
 Dans le cadre de la 2FA, on utilise toujours la \textbf{vérification}.
 
-
 \section{Mesurer la fiabilité : FAR, FRR et EER}
+\label{sec:far-frr}
 
 Comme la comparaison repose sur un score, un système biométrique peut se
 tromper de deux façons :
 \begin{itemize}
-  \item le \textbf{FAR} (\emph{False Acceptance Rate}, taux de fausse
-        acceptation) : proportion d'imposteurs acceptés par erreur. C'est un
-        problème de \textbf{sécurité} ;
-  \item le \textbf{FRR} (\emph{False Rejection Rate}, taux de faux rejet) :
-        proportion d'utilisateurs légitimes refusés. C'est un problème de
-        \textbf{confort}.
+	\item le \textbf{FAR} (\textit{False Acceptance Rate}) : proportion
+	d'imposteurs acceptés par erreur, c'est un problème de \textbf{sécurité} ;
+	\item le \textbf{FRR} (\textit{False Rejection Rate}) : proportion
+	d'utilisateurs légitimes refusés, c'est un problème de \textbf{confort}.
 \end{itemize}
 
-Ils se calculent ainsi :
-\[
-  \textrm{FAR} = \frac{\textrm{nombre d'imposteurs acceptés}}
-                    {\textrm{nombre total de tentatives d'imposteurs}}
-\]
-\[
-  \textrm{FRR} = \frac{\textrm{nombre de rejets d'utilisateurs légitimes}}
-                    {\textrm{nombre total de tentatives légitimes}}
-\]
+Si $I$ est le nombre de tentatives d'imposteurs, $I_a$ le nombre d'imposteurs
+acceptés, $L$ le nombre de tentatives légitimes et $L_r$ le nombre de rejets
+légitimes, on a :
 
-Ces deux taux varient en sens inverse selon le seuil choisi
-(figure~\ref{fig:farfrr}). Un seuil strict diminue le FAR mais augmente le
-FRR ; un seuil souple fait l'inverse. Le point où les deux courbes se croisent
-s'appelle l'\textbf{EER} (\emph{Equal Error Rate}) : plus il est bas, plus le
-système est précis. À titre d'exemple, Apple annonce une probabilité
-d'environ 1 sur 50\,000 qu'une autre personne déverrouille un appareil avec
-Touch ID, et 1 sur 1\,000\,000 avec Face ID.
+\begin{equation}
+	FAR = \frac{I_a}{I}
+	\label{eq:far}
+\end{equation}
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.75\textwidth]{images/photo5}
-  \caption{Évolution du FAR et du FRR en fonction du seuil}
-  \label{fig:farfrr}
+\begin{equation}
+	FRR = \frac{L_r}{L}
+	\label{eq:frr}
+\end{equation}
+
+Les taux des équations \ref{eq:far} et \ref{eq:frr} varient en sens inverse
+selon le seuil choisi (voir figure \ref{fig:farfrr}). Un seuil strict diminue
+le FAR mais augmente le FRR ; un seuil souple fait l'inverse. Le point où les
+deux courbes se croisent s'appelle l'\textbf{EER} (\textit{Equal Error Rate}) :
+plus il est bas, plus le système est précis. Par exemple, Apple annonce une
+probabilité d'environ 1 sur 50 000 avec Touch ID et 1 sur 1 000 000 avec Face ID.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=.75\textwidth]{images/photo5}
+	\caption{Évolution du FAR et du FRR en fonction du seuil}
+	\label{fig:farfrr}
 \end{figure}
-
 
 \section{La biométrie dans l'authentification à deux facteurs}
 
 Dans la pratique, la biométrie est rarement envoyée sur Internet. Elle sert
-le plus souvent à \textbf{déverrouiller localement} un secret stocké dans
-l'appareil :
+surtout à \textbf{déverrouiller localement} un secret stocké dans
+l'appareil \cite{nist63b4} :
 \begin{itemize}
-  \item sur un smartphone, l'empreinte ou le visage débloque une clé
-        cryptographique conservée dans la puce sécurisée ;
-  \item avec les \textbf{passkeys} (norme FIDO2/WebAuthn), cette clé signe
-        un défi envoyé par le site web, ce qui prouve l'identité sans
-        transmettre ni mot de passe ni donnée biométrique ;
-  \item les applications bancaires l'utilisent pour confirmer un virement.
+	\item sur un smartphone, l'empreinte ou le visage débloque une clé
+	cryptographique conservée dans la puce sécurisée ;
+	\item avec les \textbf{passkeys} (FIDO2), cette clé prouve l'identité
+	au site web sans envoyer de mot de passe ni de donnée biométrique ;
+	\item les applications bancaires l'utilisent pour confirmer un virement.
 \end{itemize}
 
 On obtient ainsi deux facteurs réunis : l'appareil (\emph{ce que je
-possède}) et la biométrie (\emph{ce que je suis}). La donnée biométrique ne
-quitte jamais le téléphone, ce qui limite fortement les risques de vol à
-grande échelle.
+	possède}) et la biométrie (\emph{ce que je suis}).
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.6\textwidth]{images/photo4}
-  \caption{Déverrouillage par empreinte digitale et par reconnaissance faciale}
-  \label{fig:smartphone}
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=.6\textwidth]{images/photo4}
+	\caption{Déverrouillage par empreinte et par reconnaissance faciale}
+	\label{fig:smartphone}
 \end{figure}
-
 
 \section{Avantages et limites}
 
-\begin{table}[h]
-  \centering
-  \begin{tabular}{p{7cm} p{7cm}}
-    \toprule
-    \textbf{Avantages} & \textbf{Limites} \\
-    \midrule
-    Rapide et très simple à utiliser
-      & \textbf{Non révocable} : une empreinte volée ne peut pas être changée \\
-    Rien à mémoriser ni à transporter
-      & Usurpation possible (faux doigt en silicone, photo, \emph{deepfake}) \\
-    Difficile à prêter ou à partager
-      & Erreurs possibles (FAR, FRR), doigt blessé, mauvais éclairage \\
-    Donnée stockée localement sur l'appareil
-      & Donnée \textbf{sensible} : risques pour la vie privée \\
-    \bottomrule
-  \end{tabular}
-  \caption{Avantages et limites de la biométrie}
-  \label{tab:avantages}
+Le tableau \ref{tab:avantages} résume les points forts et les points faibles
+de la biométrie.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Avantages} & \textbf{Limites} \\ \hline
+		Rapide et simple & Non révocable \\ \hline
+		Rien à mémoriser & Usurpation possible (faux doigt, photo) \\ \hline
+		Difficile à prêter & Erreurs possibles (FAR, FRR) \\ \hline
+		Stockée sur l'appareil & Donnée sensible (vie privée) \\ \hline
+	\end{tabular}
+	\caption{Avantages et limites de la biométrie}
+	\label{tab:avantages}
 \end{table}
+
+La limite la plus importante est que la biométrie est \underline{non révocable} :
+si un mot de passe est volé, on le change, mais une empreinte volée ne peut
+pas être changée.
 
 \subsection{Les attaques et les protections}
 
 L'attaque la plus connue est l'\textbf{attaque par présentation} : montrer
 au capteur une fausse empreinte ou une photo du visage. Pour s'en protéger,
 les systèmes modernes utilisent la \textbf{détection du vivant}
-(\emph{liveness detection}) : capteurs infrarouges et de profondeur pour le
-visage, mesure de la conductivité de la peau pour les empreintes
-.
+(\textit{liveness detection}).
 
 \subsection{Le respect de la vie privée}
 
-Les données biométriques sont des données personnelles particulièrement
-sensibles. Au Maroc, leur traitement est encadré par la \textbf{loi 09-08} et
-contrôlé par la \textbf{CNDP} ; en Europe, le RGPD les classe parmi
-les données \og sensibles \fg{}. C'est pourquoi les bonnes pratiques
-recommandent de conserver le gabarit uniquement sur l'appareil de
-l'utilisateur plutôt que dans une base centrale.
-
+Les données biométriques sont des données personnelles sensibles. Au Maroc,
+leur traitement est encadré par la \textbf{loi 09-08} et contrôlé par la
+\textbf{CNDP}. Il est donc recommandé de conserver le gabarit uniquement
+sur l'appareil de l'utilisateur.
 
 \section{Conclusion}
 
-La biométrie apporte un facteur d'authentification à la fois pratique et
-difficile à transmettre à un tiers. Sa fiabilité se mesure grâce au FAR et au
-FRR, et dépend du compromis choisi entre sécurité et confort. Sa principale
-faiblesse est qu'elle n'est pas révocable : c'est pourquoi elle est
-recommandée comme \textbf{moyen de déverrouiller un secret local}, par
-exemple une passkey, plutôt que comme un mot de passe envoyé à un serveur
-. Utilisée ainsi, elle constitue l'une des formes de 2FA les plus
-simples et les plus sûres.
-
-
-
+La biométrie apporte un facteur d'authentification pratique et difficile à
+transmettre à un tiers. Sa fiabilité se mesure grâce au FAR et au FRR
+(section \ref{sec:far-frr}). Sa principale faiblesse est qu'elle n'est pas
+révocable : c'est pourquoi elle est surtout utilisée pour
+\textbf{déverrouiller un secret local}, comme une passkey, plutôt que comme
+un mot de passe envoyé à un serveur \cite{nist63b4}.
